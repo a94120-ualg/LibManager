@@ -31,6 +31,15 @@ def contar_emprestimos_ativos(numero):
 
 
 def pedir_renovacao(numero):
+    """
+    Regista um pedido de renovação de um empréstimo do sócio.
+
+    Mostra os empréstimos ativos e pede o número do empréstimo a
+    renovar. Só pode haver um pedido pendente por empréstimo.
+
+    :param numero: número do sócio
+    :type numero: int
+    """
     listar_emprestimos_ativos(numero)
     id_emprestimo = pedir_inteiro("Nº do empréstimo a renovar (0 para voltar): ")
     if id_emprestimo == 0:
@@ -178,6 +187,7 @@ def cancelar_emprestimo():
 
 
 def menu_emprestimos():
+    """Mostra o menu de empréstimos do bibliotecário até escolher voltar."""
     opcao = -1
     while opcao != 0:
         print("\n=== Empréstimos ===")
@@ -254,6 +264,16 @@ def definir_limite_socio():
 
 
 def ver_pedidos_socio(numero):
+    """
+    Mostra o estado dos pedidos de renovação de um sócio.
+
+    Nos pedidos aprovados mostra também a nova data de devolução.
+
+    :param numero: número do sócio
+    :type numero: int
+    """
+
+
     ligacao = ligar()
     consulta = (
         "SELECT l.titulo, p.estado, e.data_prevista "
@@ -275,6 +295,13 @@ def ver_pedidos_socio(numero):
 
 
 def listar_pedidos_pendentes():
+    """
+    Mostra os pedidos de renovação pendentes.
+
+    :return: os pedidos pendentes (lista vazia se não houver nenhum)
+    :rtype: list
+    """
+
     ligacao = ligar()
     consulta = (
         "SELECT p.id, s.nome, l.titulo, e.data_prevista "
@@ -296,6 +323,15 @@ def listar_pedidos_pendentes():
 
 
 def decidir_pedido():
+    """
+    Aprova ou recusa um pedido de renovação pendente.
+
+    Mostra os pedidos pendentes e pede o número do pedido a decidir. Ao
+    aprovar, a data de devolução aumenta PRAZO_DIAS dias. A aprovação é
+    recusada, com uma mensagem de erro, se o livro tiver reservas de
+    outros sócios ou se o sócio tiver multas por pagar.
+    """
+
     pedidos = listar_pedidos_pendentes()
     if len(pedidos) == 0:
         return
