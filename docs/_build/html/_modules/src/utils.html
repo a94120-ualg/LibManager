@@ -78,14 +78,27 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de src.utils</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Funções auxiliares de leitura na consola e de tratamento de datas.</span>
 
-<span class="n">FORMATO_DATA</span> <span class="o">=</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span>
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Gabriel Correia Felizardo</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timedelta</span>
+
+<span class="n">FORMATO_DATA</span> <span class="o">=</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2">"</span> <span class="c1">#: str: formato das datas guardadas como texto</span>
 
 
 <div class="viewcode-block" id="mostrar_erro">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.mostrar_erro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mostrar_erro</span><span class="p">(</span><span class="n">mensagem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra uma mensagem de erro, precedida de "Erro:".</span>
+
+<span class="sd">    :param mensagem: texto do erro, começado por maiúscula</span>
+<span class="sd">    :type mensagem: str</span>
+<span class="sd">    """</span>
+
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Erro: "</span> <span class="o">+</span> <span class="n">mensagem</span><span class="p">)</span></div>
 
 
@@ -93,6 +106,15 @@
 <div class="viewcode-block" id="pedir_texto">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.pedir_texto">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pedir_texto</span><span class="p">(</span><span class="n">mensagem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Pede um texto ao utilizador, repetindo enquanto estiver vazio.</span>
+
+<span class="sd">    :param mensagem: pergunta a mostrar</span>
+<span class="sd">    :type mensagem: str</span>
+<span class="sd">    :return: o texto escrito, sem espaços no início e no fim</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    """</span>
+
     <span class="n">texto</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">mensagem</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="k">while</span> <span class="n">texto</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
         <span class="n">mostrar_erro</span><span class="p">(</span><span class="s2">"O valor não pode estar vazio."</span><span class="p">)</span>
@@ -104,6 +126,17 @@
 <div class="viewcode-block" id="pedir_texto_ou_manter">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.pedir_texto_ou_manter">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pedir_texto_ou_manter</span><span class="p">(</span><span class="n">mensagem</span><span class="p">,</span> <span class="n">valor_atual</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Pede um texto, mantendo o valor atual se o utilizador carregar Enter.</span>
+
+<span class="sd">    :param mensagem: nome do campo a mostrar</span>
+<span class="sd">    :type mensagem: str</span>
+<span class="sd">    :param valor_atual: valor devolvido se nada for escrito</span>
+<span class="sd">    :type valor_atual: str</span>
+<span class="sd">    :return: o texto escrito ou o valor atual</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    """</span>
+
     <span class="n">texto</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">mensagem</span> <span class="o">+</span> <span class="s2">" ["</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">valor_atual</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"]: "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">texto</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">valor_atual</span>
@@ -114,6 +147,15 @@
 <div class="viewcode-block" id="pedir_inteiro">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.pedir_inteiro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pedir_inteiro</span><span class="p">(</span><span class="n">mensagem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Pede um número inteiro não negativo, repetindo enquanto for inválido.</span>
+
+<span class="sd">    :param mensagem: pergunta a mostrar</span>
+<span class="sd">    :type mensagem: str</span>
+<span class="sd">    :return: o número escrito</span>
+<span class="sd">    :rtype: int</span>
+<span class="sd">    """</span>
+
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">valor</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">mensagem</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">valor</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
@@ -125,6 +167,15 @@
 <div class="viewcode-block" id="pedir_data">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.pedir_data">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pedir_data</span><span class="p">(</span><span class="n">mensagem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Pede uma data no formato AAAA-MM-DD, repetindo enquanto for inválida.</span>
+
+<span class="sd">    :param mensagem: pergunta a mostrar</span>
+<span class="sd">    :type mensagem: str</span>
+<span class="sd">    :return: a data escrita, como texto</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    """</span>
+
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="n">texto</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">mensagem</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="k">try</span><span class="p">:</span>
@@ -138,6 +189,15 @@
 <div class="viewcode-block" id="confirmar">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.confirmar">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">confirmar</span><span class="p">(</span><span class="n">mensagem</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Pede uma confirmação (s/n), repetindo enquanto a resposta for inválida.</span>
+
+<span class="sd">    :param mensagem: pergunta a mostrar</span>
+<span class="sd">    :type mensagem: str</span>
+<span class="sd">    :return: True se a resposta for "s" e False se for "n"</span>
+<span class="sd">    :rtype: bool</span>
+<span class="sd">    """</span>
+
     <span class="n">resposta</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="n">mensagem</span> <span class="o">+</span> <span class="s2">" (s/n): "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
     <span class="k">while</span> <span class="n">resposta</span> <span class="o">!=</span> <span class="s2">"s"</span> <span class="ow">and</span> <span class="n">resposta</span> <span class="o">!=</span> <span class="s2">"n"</span><span class="p">:</span>
         <span class="n">mostrar_erro</span><span class="p">(</span><span class="s2">"Responda com s ou n."</span><span class="p">)</span>
@@ -149,6 +209,13 @@
 <div class="viewcode-block" id="hoje">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.hoje">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hoje</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Devolve a data de hoje.</span>
+
+<span class="sd">    :return: a data de hoje no formato AAAA-MM-DD</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    """</span>
+
     <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="n">FORMATO_DATA</span><span class="p">)</span></div>
 
 
@@ -156,6 +223,17 @@
 <div class="viewcode-block" id="somar_dias">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.somar_dias">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">somar_dias</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">dias</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Soma dias a uma data.</span>
+
+<span class="sd">    :param data: data inicial, no formato AAAA-MM-DD</span>
+<span class="sd">    :type data: str</span>
+<span class="sd">    :param dias: número de dias a somar (pode ser negativo)</span>
+<span class="sd">    :type dias: int</span>
+<span class="sd">    :return: a nova data, no formato AAAA-MM-DD</span>
+<span class="sd">    :rtype: str</span>
+<span class="sd">    """</span>
+
     <span class="n">nova_data</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">FORMATO_DATA</span><span class="p">)</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">dias</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">nova_data</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="n">FORMATO_DATA</span><span class="p">)</span></div>
 
@@ -163,6 +241,17 @@
 <div class="viewcode-block" id="dias_entre">
 <a class="viewcode-back" href="../../src.utils.html#src.utils.dias_entre">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">dias_entre</span><span class="p">(</span><span class="n">data_inicial</span><span class="p">,</span> <span class="n">data_final</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Calcula o número de dias entre duas datas.</span>
+
+<span class="sd">    :param data_inicial: primeira data, no formato AAAA-MM-DD</span>
+<span class="sd">    :type data_inicial: str</span>
+<span class="sd">    :param data_final: segunda data, no formato AAAA-MM-DD</span>
+<span class="sd">    :type data_final: str</span>
+<span class="sd">    :return: dias de diferença (negativo se a segunda data for anterior)</span>
+<span class="sd">    :rtype: int</span>
+<span class="sd">    """</span>
+    
     <span class="n">inicio</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">data_inicial</span><span class="p">,</span> <span class="n">FORMATO_DATA</span><span class="p">)</span>
     <span class="n">fim</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">data_final</span><span class="p">,</span> <span class="n">FORMATO_DATA</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">fim</span> <span class="o">-</span> <span class="n">inicio</span><span class="p">)</span><span class="o">.</span><span class="n">days</span></div>

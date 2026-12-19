@@ -1,8 +1,8 @@
 """
 Início de sessão no LibManager.
 
-:Version: 1.0
-:Authors: Gabriel Correia Felizardo
+:Versão: 1.0
+:Autores: Gabriel Correia Felizardo
 """
 
 from src.utils import pedir_inteiro, mostrar_erro, pedir_texto
@@ -45,13 +45,13 @@ def iniciar_sessao():
         mostrar_erro("Número ou palavra-passe incorretos.")
 
 
-
 def criar_bibliotecario_por_defeito():
     """
     Cria o bibliotecário por defeito, se ainda não existir nenhum.
 
     O bibliotecário criado tem o número 1 e a palavra-passe "admin".
     """
+    
     ligacao = ligar()
     linha = ligacao.execute(
         "SELECT COUNT(*) AS total FROM bibliotecarios"

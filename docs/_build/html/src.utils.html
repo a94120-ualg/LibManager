@@ -48,6 +48,7 @@
 <li class="toctree-l1"><a class="reference internal" href="main.html">Módulo Main</a></li>
 <li class="toctree-l1"><a class="reference internal" href="src.bd.html">Módulo BD</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Módulo Utils</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#src.utils.FORMATO_DATA"><code class="docutils literal notranslate"><span class="pre">FORMATO_DATA</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.utils.confirmar"><code class="docutils literal notranslate"><span class="pre">confirmar()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.utils.dias_entre"><code class="docutils literal notranslate"><span class="pre">dias_entre()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.utils.hoje"><code class="docutils literal notranslate"><span class="pre">hoje()</span></code></a></li>
@@ -93,50 +94,173 @@
              
   <section id="module-src.utils">
 <span id="modulo-utils"></span><h1>Módulo Utils<a class="headerlink" href="#module-src.utils" title="Link to this heading"></a></h1>
+<p>Funções auxiliares de leitura na consola e de tratamento de datas.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gabriel Correia Felizardo</p>
+</dd>
+</dl>
+<dl class="py data">
+<dt class="sig sig-object py" id="src.utils.FORMATO_DATA">
+<span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">FORMATO_DATA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'%Y-%m-%d'</span></span><a class="headerlink" href="#src.utils.FORMATO_DATA" title="Link to this definition"></a></dt>
+<dd><p>str: formato das datas guardadas como texto</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.confirmar">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">confirmar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mensagem</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#confirmar"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.confirmar" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Pede uma confirmação (s/n), repetindo enquanto a resposta for inválida.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mensagem</strong> (<em>str</em>) – pergunta a mostrar</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>True se a resposta for «s» e False se for «n»</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.dias_entre">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">dias_entre</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data_inicial</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_final</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#dias_entre"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.dias_entre" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Calcula o número de dias entre duas datas.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data_inicial</strong> (<em>str</em>) – primeira data, no formato AAAA-MM-DD</p></li>
+<li><p><strong>data_final</strong> (<em>str</em>) – segunda data, no formato AAAA-MM-DD</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>dias de diferença (negativo se a segunda data for anterior)</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.hoje">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">hoje</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#hoje"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.hoje" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Devolve a data de hoje.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>a data de hoje no formato AAAA-MM-DD</p>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.mostrar_erro">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">mostrar_erro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mensagem</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#mostrar_erro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.mostrar_erro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra uma mensagem de erro, precedida de «Erro:».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mensagem</strong> (<em>str</em>) – texto do erro, começado por maiúscula</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.pedir_data">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">pedir_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mensagem</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#pedir_data"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.pedir_data" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Pede uma data no formato AAAA-MM-DD, repetindo enquanto for inválida.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mensagem</strong> (<em>str</em>) – pergunta a mostrar</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>a data escrita, como texto</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.pedir_inteiro">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">pedir_inteiro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mensagem</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#pedir_inteiro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.pedir_inteiro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Pede um número inteiro não negativo, repetindo enquanto for inválido.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mensagem</strong> (<em>str</em>) – pergunta a mostrar</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>o número escrito</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.pedir_texto">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">pedir_texto</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mensagem</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#pedir_texto"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.pedir_texto" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Pede um texto ao utilizador, repetindo enquanto estiver vazio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>mensagem</strong> (<em>str</em>) – pergunta a mostrar</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>o texto escrito, sem espaços no início e no fim</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.pedir_texto_ou_manter">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">pedir_texto_ou_manter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mensagem</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valor_atual</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#pedir_texto_ou_manter"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.pedir_texto_ou_manter" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Pede um texto, mantendo o valor atual se o utilizador carregar Enter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mensagem</strong> (<em>str</em>) – nome do campo a mostrar</p></li>
+<li><p><strong>valor_atual</strong> (<em>str</em>) – valor devolvido se nada for escrito</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>o texto escrito ou o valor atual</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.utils.somar_dias">
 <span class="sig-prename descclassname"><span class="pre">src.utils.</span></span><span class="sig-name descname"><span class="pre">somar_dias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dias</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/utils.html#somar_dias"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.utils.somar_dias" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Soma dias a uma data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<em>str</em>) – data inicial, no formato AAAA-MM-DD</p></li>
+<li><p><strong>dias</strong> (<em>int</em>) – número de dias a somar (pode ser negativo)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>a nova data, no formato AAAA-MM-DD</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
 
 </section>
 

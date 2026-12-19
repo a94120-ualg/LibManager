@@ -78,7 +78,14 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de src.socios</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Gestão de sócios do LibManager.</span>
+
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Daniel Gonçalo Kryvoruchko Balhote</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pedir_texto</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pedir_texto</span><span class="p">,</span> <span class="n">pedir_texto_ou_manter</span><span class="p">,</span> <span class="n">pedir_inteiro</span><span class="p">,</span> <span class="n">mostrar_erro</span><span class="p">,</span> <span class="n">confirmar</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
@@ -86,6 +93,16 @@
 <div class="viewcode-block" id="procurar_socio">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.procurar_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">procurar_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Procura um sócio pelo número.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    :return: a linha do sócio (com acesso pelo nome da coluna), ou None</span>
+<span class="sd">        se o sócio não existir</span>
+<span class="sd">    :rtype: sqlite3.Row</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">socio</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT * FROM socios WHERE numero = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">numero</span><span class="p">,)</span>
@@ -98,6 +115,13 @@
 <div class="viewcode-block" id="registar_socio">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.registar_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">registar_socio</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Pede os dados de um novo sócio e regista-o.</span>
+
+<span class="sd">    Pede o nome, o contacto e a palavra-passe. O número de sócio é</span>
+<span class="sd">    atribuído automaticamente e mostrado no fim.</span>
+<span class="sd">    """</span>
+
     <span class="n">nome</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"Nome: "</span><span class="p">)</span>
     <span class="n">contacto</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"Contacto: "</span><span class="p">)</span>
     <span class="n">palavra_passe</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"Palavra-passe: "</span><span class="p">)</span>
@@ -116,6 +140,16 @@
 <div class="viewcode-block" id="mostrar_socios">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.mostrar_socios">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mostrar_socios</span><span class="p">(</span><span class="n">socios</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra uma lista de sócios em tabela.</span>
+
+<span class="sd">    Se a lista estiver vazia, mostra a mensagem "Nenhum sócio</span>
+<span class="sd">    encontrado.".</span>
+
+<span class="sd">    :param socios: linhas da tabela socios a mostrar</span>
+<span class="sd">    :type socios: list</span>
+<span class="sd">    """</span>
+
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">socios</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Nenhum sócio encontrado."</span><span class="p">)</span>
         <span class="k">return</span>
@@ -128,6 +162,8 @@
 <div class="viewcode-block" id="listar_socios">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.listar_socios">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">listar_socios</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra todos os sócios, ordenados por nome."""</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">socios</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM socios ORDER BY nome"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
     <span class="n">ligacao</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -138,6 +174,13 @@
 <div class="viewcode-block" id="editar_socio">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.editar_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">editar_socio</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Edita o nome e o contacto de um sócio.</span>
+
+<span class="sd">    Pede o número do sócio. Carregar em Enter mantém o valor atual. Se o</span>
+<span class="sd">    sócio não existir, mostra um erro.</span>
+<span class="sd">    """</span>
+
     <span class="n">numero</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº de sócio: "</span><span class="p">)</span>
     <span class="n">socio</span> <span class="o">=</span> <span class="n">procurar_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">socio</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -155,9 +198,17 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Sócio atualizado."</span><span class="p">)</span> </div>
 
 
+
 <div class="viewcode-block" id="remover_socio">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.remover_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">remover_socio</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Remove um sócio, depois de pedir confirmação.</span>
+
+<span class="sd">    Se o sócio tiver empréstimos, reservas ou multas associados, não é</span>
+<span class="sd">    removido e é mostrada uma mensagem de erro.</span>
+<span class="sd">    """</span>
+
     <span class="n">numero</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº de sócio: "</span><span class="p">)</span>
     <span class="n">socio</span> <span class="o">=</span> <span class="n">procurar_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">socio</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -179,6 +230,13 @@
 <div class="viewcode-block" id="pesquisar_socio">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.pesquisar_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pesquisar_socio</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os sócios cujo nome contém o texto indicado.</span>
+
+<span class="sd">    Se o texto for igual ao número de um sócio, esse sócio também é</span>
+<span class="sd">    mostrado.</span>
+<span class="sd">    """</span>
+
     <span class="n">texto</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"Pesquisar (nome ou número): "</span><span class="p">)</span>
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">socios</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
@@ -194,6 +252,8 @@
 <div class="viewcode-block" id="menu_socios">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.menu_socios">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_socios</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra o menu de sócios do bibliotecário até escolher voltar."""</span>
+
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Sócios ==="</span><span class="p">)</span>
@@ -222,6 +282,16 @@
 <div class="viewcode-block" id="ver_historico_socio">
 <a class="viewcode-back" href="../../src.socios.html#src.socios.ver_historico_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ver_historico_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os livros que um sócio já requisitou.</span>
+
+<span class="sd">    Para cada empréstimo mostra o título, as datas de empréstimo e de</span>
+<span class="sd">    devolução e o estado, do mais recente para o mais antigo.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+    
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">consulta</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s2">"SELECT l.titulo, e.data_emprestimo, e.data_devolucao, e.estado "</span>

@@ -97,70 +97,140 @@
              
   <section id="module-src.livros">
 <span id="modulo-livros"></span><h1>Módulo Livros<a class="headerlink" href="#module-src.livros" title="Link to this heading"></a></h1>
+<p>Gestão do catálogo de livros do LibManager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>David Pires Batista</p>
+</dd>
+</dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.adicionar_livro">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">adicionar_livro</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#adicionar_livro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.adicionar_livro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Pede os dados de um livro e regista-o no catálogo.</p>
+<p>Pede o ISBN, o título, o autor, o género, o ano e o número de
+exemplares. Se já existir um livro com esse ISBN, mostra um erro e
+não regista nada.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.editar_livro">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">editar_livro</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#editar_livro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.editar_livro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Edita os dados de um livro.</p>
+<p>Pede o ISBN do livro. No título, no autor e no género, carregar em
+Enter mantém o valor atual. O ano e os exemplares são pedidos de
+novo, mostrando o valor atual. Se o livro não existir, mostra um
+erro.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.exemplares_disponiveis">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">exemplares_disponiveis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isbn</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#exemplares_disponiveis"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.exemplares_disponiveis" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Calcula quantos exemplares de um livro não estão emprestados.</p>
+<p>Subtrai ao número de exemplares os empréstimos com estado «ativo».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>isbn</strong> (<em>str</em>) – ISBN do livro</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>número de exemplares disponíveis, ou 0 se o livro não
+existir</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.filtrar_por_genero">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">filtrar_por_genero</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#filtrar_por_genero"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.filtrar_por_genero" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os livros cujo género contém o texto indicado.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.listar_livros">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">listar_livros</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#listar_livros"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.listar_livros" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra todos os livros do catálogo, ordenados por título.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.menu_livros">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">menu_livros</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#menu_livros"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.menu_livros" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra o menu de livros do bibliotecário até escolher voltar.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.menu_pesquisa">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">menu_pesquisa</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#menu_pesquisa"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.menu_pesquisa" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra o menu de pesquisa de livros do sócio até escolher voltar.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.mostrar_livros">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">mostrar_livros</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">livros</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#mostrar_livros"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.mostrar_livros" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra uma lista de livros em tabela, com os exemplares disponíveis.</p>
+<p>Se a lista estiver vazia, mostra a mensagem «Nenhum livro
+encontrado.».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>livros</strong> (<em>list</em>) – linhas da tabela livros a mostrar</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.pesquisar_por_autor">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">pesquisar_por_autor</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#pesquisar_por_autor"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.pesquisar_por_autor" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os livros cujo autor contém o texto indicado.</p>
+<p>A pesquisa não distingue maiúsculas de minúsculas em letras sem
+acento.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.pesquisar_por_titulo">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">pesquisar_por_titulo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#pesquisar_por_titulo"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.pesquisar_por_titulo" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os livros cujo título contém o texto indicado.</p>
+<p>A pesquisa não distingue maiúsculas de minúsculas em letras sem
+acento.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.procurar_livro">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">procurar_livro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isbn</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#procurar_livro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.procurar_livro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Procura um livro pelo ISBN.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>isbn</strong> (<em>str</em>) – ISBN do livro a procurar</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>a linha do livro (com acesso pelo nome da coluna), ou None
+se o livro não existir</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>sqlite3.Row</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.remover_livro">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">remover_livro</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#remover_livro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.remover_livro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Remove um livro do catálogo, depois de pedir confirmação.</p>
+<p>Se o livro tiver empréstimos ou reservas associados, não é removido
+e é mostrada uma mensagem de erro.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.livros.ver_historico_livro">
 <span class="sig-prename descclassname"><span class="pre">src.livros.</span></span><span class="sig-name descname"><span class="pre">ver_historico_livro</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/livros.html#ver_historico_livro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.livros.ver_historico_livro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os empréstimos já feitos de um livro.</p>
+<p>Pede o ISBN. Para cada empréstimo mostra o sócio, as datas de
+empréstimo e de devolução e o estado, do mais recente para o mais
+antigo.</p>
+</dd></dl>
 
 </section>
 

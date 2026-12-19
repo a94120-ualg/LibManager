@@ -93,50 +93,102 @@
              
   <section id="module-src.socios">
 <span id="modulo-socios"></span><h1>Módulo Sócios<a class="headerlink" href="#module-src.socios" title="Link to this heading"></a></h1>
+<p>Gestão de sócios do LibManager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>Daniel Gonçalo Kryvoruchko Balhote</p>
+</dd>
+</dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.editar_socio">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">editar_socio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#editar_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.editar_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Edita o nome e o contacto de um sócio.</p>
+<p>Pede o número do sócio. Carregar em Enter mantém o valor atual. Se o
+sócio não existir, mostra um erro.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.listar_socios">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">listar_socios</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#listar_socios"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.listar_socios" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra todos os sócios, ordenados por nome.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.menu_socios">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">menu_socios</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#menu_socios"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.menu_socios" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra o menu de sócios do bibliotecário até escolher voltar.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.mostrar_socios">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">mostrar_socios</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">socios</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#mostrar_socios"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.mostrar_socios" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra uma lista de sócios em tabela.</p>
+<p>Se a lista estiver vazia, mostra a mensagem «Nenhum sócio
+encontrado.».</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>socios</strong> (<em>list</em>) – linhas da tabela socios a mostrar</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.pesquisar_socio">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">pesquisar_socio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#pesquisar_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.pesquisar_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os sócios cujo nome contém o texto indicado.</p>
+<p>Se o texto for igual ao número de um sócio, esse sócio também é
+mostrado.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.procurar_socio">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">procurar_socio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#procurar_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.procurar_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Procura um sócio pelo número.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>a linha do sócio (com acesso pelo nome da coluna), ou None
+se o sócio não existir</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>sqlite3.Row</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.registar_socio">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">registar_socio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#registar_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.registar_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Pede os dados de um novo sócio e regista-o.</p>
+<p>Pede o nome, o contacto e a palavra-passe. O número de sócio é
+atribuído automaticamente e mostrado no fim.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.remover_socio">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">remover_socio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#remover_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.remover_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Remove um sócio, depois de pedir confirmação.</p>
+<p>Se o sócio tiver empréstimos, reservas ou multas associados, não é
+removido e é mostrada uma mensagem de erro.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.socios.ver_historico_socio">
 <span class="sig-prename descclassname"><span class="pre">src.socios.</span></span><span class="sig-name descname"><span class="pre">ver_historico_socio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/socios.html#ver_historico_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.socios.ver_historico_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os livros que um sócio já requisitou.</p>
+<p>Para cada empréstimo mostra o título, as datas de empréstimo e de
+devolução e o estado, do mais recente para o mais antigo.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+</dl>
+</dd></dl>
 
 </section>
 

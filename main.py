@@ -1,8 +1,8 @@
 """
 Ponto de entrada do LibManager: início de sessão e menus principais.
 
-:Version: 1.0
-:Authors: Gabriel Correia Felizardo
+:Versão: 1.0
+:Autores: Gabriel Correia Felizardo
 """
 
 from src import bd, login, livros, socios, emprestimos, multas, reservas

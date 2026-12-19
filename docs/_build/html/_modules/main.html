@@ -78,7 +78,13 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de main</h1><div class="highlight"><pre>
-<span></span><span class="c1"># codigo provisorio do main.py</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Ponto de entrada do LibManager: início de sessão e menus principais.</span>
+
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Gabriel Correia Felizardo</span>
+<span class="sd">"""</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">bd</span><span class="p">,</span> <span class="n">login</span><span class="p">,</span> <span class="n">livros</span><span class="p">,</span> <span class="n">socios</span><span class="p">,</span> <span class="n">emprestimos</span><span class="p">,</span> <span class="n">multas</span><span class="p">,</span> <span class="n">reservas</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pedir_inteiro</span><span class="p">,</span> <span class="n">mostrar_erro</span>
 
@@ -86,6 +92,8 @@
 <div class="viewcode-block" id="menu_bibliotecario">
 <a class="viewcode-back" href="../main.html#main.menu_bibliotecario">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_bibliotecario</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra o menu principal do bibliotecário até terminar a sessão."""</span>
+
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== LibManager - Bibliotecário ==="</span><span class="p">)</span>
@@ -111,6 +119,13 @@
 <div class="viewcode-block" id="menu_socio">
 <a class="viewcode-back" href="../main.html#main.menu_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra o menu principal do sócio até terminar a sessão.</span>
+
+<span class="sd">    :param numero: número do sócio com a sessão iniciada</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== LibManager - Sócio ==="</span><span class="p">)</span>
@@ -145,6 +160,14 @@
 <div class="viewcode-block" id="main">
 <a class="viewcode-back" href="../main.html#main.main">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Arranca a aplicação.</span>
+
+<span class="sd">    Cria as tabelas, pede o início de sessão e abre o menu do perfil</span>
+<span class="sd">    respetivo. Quando o utilizador termina a sessão, volta ao ecrã de</span>
+<span class="sd">    entrada, até escolher sair.</span>
+<span class="sd">    """</span>
+    
     <span class="n">bd</span><span class="o">.</span><span class="n">criar_tabelas</span><span class="p">()</span>
     <span class="n">sessao</span> <span class="o">=</span> <span class="n">login</span><span class="o">.</span><span class="n">iniciar_sessao</span><span class="p">()</span>
     <span class="k">while</span> <span class="n">sessao</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>

@@ -86,20 +86,49 @@
              
   <section id="module-src.reservas">
 <span id="modulo-reservas"></span><h1>Módulo Reservas<a class="headerlink" href="#module-src.reservas" title="Link to this heading"></a></h1>
+<p>Gestão de reservas de livros do LibManager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gabriel Correia Felizardo</p>
+</dd>
+</dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="src.reservas.cancelar_reserva">
 <span class="sig-prename descclassname"><span class="pre">src.reservas.</span></span><span class="sig-name descname"><span class="pre">cancelar_reserva</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/reservas.html#cancelar_reserva"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.reservas.cancelar_reserva" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Cancela uma reserva do sócio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.reservas.menu_reservas">
 <span class="sig-prename descclassname"><span class="pre">src.reservas.</span></span><span class="sig-name descname"><span class="pre">menu_reservas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/reservas.html#menu_reservas"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.reservas.menu_reservas" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra o menu de reservas de um sócio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.reservas.reservar_livro">
 <span class="sig-prename descclassname"><span class="pre">src.reservas.</span></span><span class="sig-name descname"><span class="pre">reservar_livro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/reservas.html#reservar_livro"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.reservas.reservar_livro" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Reserva um livro que não tem exemplares disponíveis.</p>
+<p>Mostra um erro se o livro não existir, se estiver disponível ou se o
+sócio já tiver reservado esse livro.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio que reserva</p>
+</dd>
+</dl>
+</dd></dl>
 
 </section>
 

@@ -79,16 +79,32 @@
              
   <h1>Código fonte de src.emprestimos</h1><div class="highlight"><pre>
 <span></span><span class="c1"># Gestão de empréstimos e pedidos de renovação.</span>
+<span class="sd">"""</span>
+<span class="sd">Gestão de empréstimos e de pedidos de renovação do LibManager.</span>
+
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Francisco Sequeira Caetano Paulos</span>
+<span class="sd">"""</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">livros</span><span class="p">,</span> <span class="n">socios</span><span class="p">,</span> <span class="n">multas</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pedir_texto</span><span class="p">,</span> <span class="n">pedir_inteiro</span><span class="p">,</span> <span class="n">hoje</span><span class="p">,</span> <span class="n">somar_dias</span><span class="p">,</span> <span class="n">mostrar_erro</span>
 
 
-<span class="n">PRAZO_DIAS</span> <span class="o">=</span> <span class="mi">14</span>
+<span class="n">PRAZO_DIAS</span> <span class="o">=</span> <span class="mi">14</span> <span class="c1">#: int: prazo de devolução de um empréstimo, em dias</span>
 
 <div class="viewcode-block" id="contar_emprestimos_ativos">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.contar_emprestimos_ativos">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">contar_emprestimos_ativos</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Conta os empréstimos ativos de um sócio.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    :return: número de empréstimos com estado "ativo"</span>
+<span class="sd">    :rtype: int</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">linha</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT COUNT(*) AS total FROM emprestimos "</span>
@@ -102,6 +118,16 @@
 <div class="viewcode-block" id="pedir_renovacao">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.pedir_renovacao">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pedir_renovacao</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Regista um pedido de renovação de um empréstimo do sócio.</span>
+
+<span class="sd">    Mostra os empréstimos ativos e pede o número do empréstimo a</span>
+<span class="sd">    renovar. Só pode haver um pedido pendente por empréstimo.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+
     <span class="n">listar_emprestimos_ativos</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span>
     <span class="n">id_emprestimo</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº do empréstimo a renovar (0 para voltar): "</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">id_emprestimo</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -134,10 +160,22 @@
 
 
 
-
 <div class="viewcode-block" id="registar_emprestimo">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.registar_emprestimo">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">registar_emprestimo</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Regista o empréstimo de um livro a um sócio.</span>
+
+<span class="sd">    O empréstimo é recusado, com uma mensagem de erro, se:</span>
+
+<span class="sd">    * o sócio ou o livro não existirem;</span>
+<span class="sd">    * o sócio tiver multas por pagar;</span>
+<span class="sd">    * não houver exemplares disponíveis;</span>
+<span class="sd">    * o sócio tiver atingido o seu limite de livros.</span>
+
+<span class="sd">    Se for aceite, a data de devolução é a de hoje mais PRAZO_DIAS dias.</span>
+<span class="sd">    """</span>
+
     <span class="n">numero</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº de sócio: "</span><span class="p">)</span>
     <span class="n">socio</span> <span class="o">=</span> <span class="n">socios</span><span class="o">.</span><span class="n">procurar_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">socio</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -169,10 +207,20 @@
 
 
 
-
 <div class="viewcode-block" id="procurar_emprestimo_ativo">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.procurar_emprestimo_ativo">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">procurar_emprestimo_ativo</span><span class="p">(</span><span class="n">isbn</span><span class="p">,</span> <span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Procura o empréstimo ativo de um livro a um sócio.</span>
+
+<span class="sd">    :param isbn: ISBN do livro</span>
+<span class="sd">    :type isbn: str</span>
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    :return: a linha do empréstimo, ou None se não existir</span>
+<span class="sd">    :rtype: sqlite3.Row</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">emprestimo</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT * FROM emprestimos "</span>
@@ -186,6 +234,14 @@
 <div class="viewcode-block" id="registar_devolucao">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.registar_devolucao">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">registar_devolucao</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Regista a devolução de um livro.</span>
+
+<span class="sd">    Pede o ISBN e o número do sócio, procura o empréstimo ativo e marca-o</span>
+<span class="sd">    como devolvido, com a data de hoje. Se a devolução for depois do</span>
+<span class="sd">    prazo, é gerada uma multa.</span>
+<span class="sd">    """</span>
+
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN: "</span><span class="p">)</span>
     <span class="n">numero</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº de sócio: "</span><span class="p">)</span>
     <span class="n">emprestimo</span> <span class="o">=</span> <span class="n">procurar_emprestimo_ativo</span><span class="p">(</span><span class="n">isbn</span><span class="p">,</span> <span class="n">numero</span><span class="p">)</span>
@@ -207,6 +263,12 @@
 <div class="viewcode-block" id="cancelar_emprestimo">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.cancelar_emprestimo">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cancelar_emprestimo</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Cancela um empréstimo registado por engano.</span>
+
+<span class="sd">    Pede o ISBN e o número do sócio. Só cancela empréstimos ativos.</span>
+<span class="sd">    """</span>
+
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN: "</span><span class="p">)</span>
     <span class="n">numero</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº de sócio: "</span><span class="p">)</span>
     <span class="n">emprestimo</span> <span class="o">=</span> <span class="n">procurar_emprestimo_ativo</span><span class="p">(</span><span class="n">isbn</span><span class="p">,</span> <span class="n">numero</span><span class="p">)</span>
@@ -227,6 +289,8 @@
 <div class="viewcode-block" id="menu_emprestimos">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.menu_emprestimos">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_emprestimos</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra o menu de empréstimos do bibliotecário até escolher voltar."""</span>
+
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Empréstimos ==="</span><span class="p">)</span>
@@ -255,6 +319,16 @@
 <div class="viewcode-block" id="listar_emprestimos_ativos">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.listar_emprestimos_ativos">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">listar_emprestimos_ativos</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os empréstimos ativos de um sócio.</span>
+
+<span class="sd">    Para cada empréstimo mostra o número, o título e a data limite de</span>
+<span class="sd">    devolução.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">consulta</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s2">"SELECT e.id, l.titulo, e.data_prevista "</span>
@@ -272,10 +346,15 @@
 
 
 
-
 <div class="viewcode-block" id="definir_limite_socio">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.definir_limite_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">definir_limite_socio</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Define o número máximo de livros que um sócio pode ter emprestados.</span>
+
+<span class="sd">    Pede o número do sócio, mostra o limite atual e pede o novo limite.</span>
+<span class="sd">    """</span>
+
     <span class="n">numero</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº de sócio: "</span><span class="p">)</span>
     <span class="n">socio</span> <span class="o">=</span> <span class="n">socios</span><span class="o">.</span><span class="n">procurar_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">socio</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -296,6 +375,15 @@
 <div class="viewcode-block" id="ver_pedidos_socio">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.ver_pedidos_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ver_pedidos_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra o estado dos pedidos de renovação de um sócio.</span>
+
+<span class="sd">    Nos pedidos aprovados mostra também a nova data de devolução.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">consulta</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s2">"SELECT l.titulo, p.estado, e.data_prevista "</span>
@@ -320,6 +408,13 @@
 <div class="viewcode-block" id="listar_pedidos_pendentes">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.listar_pedidos_pendentes">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">listar_pedidos_pendentes</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os pedidos de renovação pendentes.</span>
+
+<span class="sd">    :return: os pedidos pendentes (lista vazia se não houver nenhum)</span>
+<span class="sd">    :rtype: list</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">consulta</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s2">"SELECT p.id, s.nome, l.titulo, e.data_prevista "</span>
@@ -344,6 +439,15 @@
 <div class="viewcode-block" id="decidir_pedido">
 <a class="viewcode-back" href="../../src.emprestimos.html#src.emprestimos.decidir_pedido">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">decidir_pedido</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Aprova ou recusa um pedido de renovação pendente.</span>
+
+<span class="sd">    Mostra os pedidos pendentes e pede o número do pedido a decidir. Ao</span>
+<span class="sd">    aprovar, a data de devolução aumenta PRAZO_DIAS dias. A aprovação é</span>
+<span class="sd">    recusada, com uma mensagem de erro, se o livro tiver reservas de</span>
+<span class="sd">    outros sócios ou se o sócio tiver multas por pagar.</span>
+<span class="sd">    """</span>
+
     <span class="n">pedidos</span> <span class="o">=</span> <span class="n">listar_pedidos_pendentes</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pedidos</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">return</span>

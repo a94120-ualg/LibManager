@@ -52,6 +52,7 @@
 <li class="toctree-l1"><a class="reference internal" href="src.livros.html">Módulo Livros</a></li>
 <li class="toctree-l1"><a class="reference internal" href="src.socios.html">Módulo Sócios</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Módulo Empréstimos</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#src.emprestimos.PRAZO_DIAS"><code class="docutils literal notranslate"><span class="pre">PRAZO_DIAS</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.emprestimos.cancelar_emprestimo"><code class="docutils literal notranslate"><span class="pre">cancelar_emprestimo()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.emprestimos.contar_emprestimos_ativos"><code class="docutils literal notranslate"><span class="pre">contar_emprestimos_ativos()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.emprestimos.decidir_pedido"><code class="docutils literal notranslate"><span class="pre">decidir_pedido()</span></code></a></li>
@@ -96,65 +97,162 @@
              
   <section id="module-src.emprestimos">
 <span id="modulo-emprestimos"></span><h1>Módulo Empréstimos<a class="headerlink" href="#module-src.emprestimos" title="Link to this heading"></a></h1>
+<p>Gestão de empréstimos e de pedidos de renovação do LibManager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>Francisco Sequeira Caetano Paulos</p>
+</dd>
+</dl>
+<dl class="py data">
+<dt class="sig sig-object py" id="src.emprestimos.PRAZO_DIAS">
+<span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">PRAZO_DIAS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">14</span></span><a class="headerlink" href="#src.emprestimos.PRAZO_DIAS" title="Link to this definition"></a></dt>
+<dd><p>int: prazo de devolução de um empréstimo, em dias</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.cancelar_emprestimo">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">cancelar_emprestimo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#cancelar_emprestimo"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.cancelar_emprestimo" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Cancela um empréstimo registado por engano.</p>
+<p>Pede o ISBN e o número do sócio. Só cancela empréstimos ativos.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.contar_emprestimos_ativos">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">contar_emprestimos_ativos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#contar_emprestimos_ativos"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.contar_emprestimos_ativos" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Conta os empréstimos ativos de um sócio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>número de empréstimos com estado «ativo»</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.decidir_pedido">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">decidir_pedido</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#decidir_pedido"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.decidir_pedido" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Aprova ou recusa um pedido de renovação pendente.</p>
+<p>Mostra os pedidos pendentes e pede o número do pedido a decidir. Ao
+aprovar, a data de devolução aumenta PRAZO_DIAS dias. A aprovação é
+recusada, com uma mensagem de erro, se o livro tiver reservas de
+outros sócios ou se o sócio tiver multas por pagar.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.definir_limite_socio">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">definir_limite_socio</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#definir_limite_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.definir_limite_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Define o número máximo de livros que um sócio pode ter emprestados.</p>
+<p>Pede o número do sócio, mostra o limite atual e pede o novo limite.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.listar_emprestimos_ativos">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">listar_emprestimos_ativos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#listar_emprestimos_ativos"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.listar_emprestimos_ativos" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os empréstimos ativos de um sócio.</p>
+<p>Para cada empréstimo mostra o número, o título e a data limite de
+devolução.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.listar_pedidos_pendentes">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">listar_pedidos_pendentes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#listar_pedidos_pendentes"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.listar_pedidos_pendentes" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os pedidos de renovação pendentes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>os pedidos pendentes (lista vazia se não houver nenhum)</p>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.menu_emprestimos">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">menu_emprestimos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#menu_emprestimos"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.menu_emprestimos" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra o menu de empréstimos do bibliotecário até escolher voltar.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.pedir_renovacao">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">pedir_renovacao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#pedir_renovacao"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.pedir_renovacao" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Regista um pedido de renovação de um empréstimo do sócio.</p>
+<p>Mostra os empréstimos ativos e pede o número do empréstimo a
+renovar. Só pode haver um pedido pendente por empréstimo.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.procurar_emprestimo_ativo">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">procurar_emprestimo_ativo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">isbn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#procurar_emprestimo_ativo"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.procurar_emprestimo_ativo" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Procura o empréstimo ativo de um livro a um sócio.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>isbn</strong> (<em>str</em>) – ISBN do livro</p></li>
+<li><p><strong>numero</strong> (<em>int</em>) – número do sócio</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>a linha do empréstimo, ou None se não existir</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>sqlite3.Row</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.registar_devolucao">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">registar_devolucao</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#registar_devolucao"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.registar_devolucao" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Regista a devolução de um livro.</p>
+<p>Pede o ISBN e o número do sócio, procura o empréstimo ativo e marca-o
+como devolvido, com a data de hoje. Se a devolução for depois do
+prazo, é gerada uma multa.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.registar_emprestimo">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">registar_emprestimo</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#registar_emprestimo"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.registar_emprestimo" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Regista o empréstimo de um livro a um sócio.</p>
+<p>O empréstimo é recusado, com uma mensagem de erro, se:</p>
+<ul class="simple">
+<li><p>o sócio ou o livro não existirem;</p></li>
+<li><p>o sócio tiver multas por pagar;</p></li>
+<li><p>não houver exemplares disponíveis;</p></li>
+<li><p>o sócio tiver atingido o seu limite de livros.</p></li>
+</ul>
+<p>Se for aceite, a data de devolução é a de hoje mais PRAZO_DIAS dias.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.emprestimos.ver_pedidos_socio">
 <span class="sig-prename descclassname"><span class="pre">src.emprestimos.</span></span><span class="sig-name descname"><span class="pre">ver_pedidos_socio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/emprestimos.html#ver_pedidos_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.emprestimos.ver_pedidos_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra o estado dos pedidos de renovação de um sócio.</p>
+<p>Nos pedidos aprovados mostra também a nova data de devolução.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+</dl>
+</dd></dl>
 
 </section>
 

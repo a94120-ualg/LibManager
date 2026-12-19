@@ -78,14 +78,30 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de src.bd</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Acesso à base de dados SQLite do LibManager.</span>
 
-<span class="n">CAMINHO_BD</span> <span class="o">=</span> <span class="s2">"libmanager.db"</span>
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Gabriel Correia Felizardo</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">CAMINHO_BD</span> <span class="o">=</span> <span class="s2">"libmanager.db"</span> <span class="c1">#: str: ficheiro da base de dados</span>
 
 
 <div class="viewcode-block" id="ligar">
 <a class="viewcode-back" href="../../src.bd.html#src.bd.ligar">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ligar</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Abre a ligação à base de dados.</span>
+
+<span class="sd">    As linhas devolvidas pelas consultas podem ser acedidas pelo nome da</span>
+<span class="sd">    coluna e as chaves estrangeiras ficam ativas.</span>
+
+<span class="sd">    :return: ligação à base de dados libmanager.db</span>
+<span class="sd">    :rtype: sqlite3.Connection</span>
+<span class="sd">    """</span>
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">CAMINHO_BD</span><span class="p">)</span>
     <span class="n">ligacao</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Row</span>
     <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"PRAGMA foreign_keys = ON"</span><span class="p">)</span>
@@ -96,6 +112,12 @@
 <div class="viewcode-block" id="criar_tabelas">
 <a class="viewcode-back" href="../../src.bd.html#src.bd.criar_tabelas">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">criar_tabelas</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Cria as tabelas da base de dados que ainda não existam.</span>
+
+<span class="sd">    É chamada no arranque da aplicação. Se as tabelas já existirem, não</span>
+<span class="sd">    altera os dados.</span>
+<span class="sd">    """</span>
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">ligacao</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="s2">"""</span>
 <span class="s2">        CREATE TABLE IF NOT EXISTS livros (</span>
