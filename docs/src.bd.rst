@@ -1,5 +1,5 @@
-src.bd module
-=============
+Módulo BD
+=========
 
 .. automodule:: src.bd
    :members:

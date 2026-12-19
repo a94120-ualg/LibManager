@@ -1,5 +1,5 @@
-src.socios module
-=================
+Módulo Sócios
+=============
 
 .. automodule:: src.socios
    :members:

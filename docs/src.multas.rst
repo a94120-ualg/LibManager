@@ -1,5 +1,5 @@
-src.multas module
-=================
+Módulo Multas
+=============
 
 .. automodule:: src.multas
    :members:

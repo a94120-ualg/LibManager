@@ -1,5 +1,5 @@
-src.emprestimos module
-======================
+Módulo Empréstimos
+==================
 
 .. automodule:: src.emprestimos
    :members:

@@ -1,5 +1,5 @@
-src.reservas module
-===================
+Módulo Reservas
+===============
 
 .. automodule:: src.reservas
    :members:

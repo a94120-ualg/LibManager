@@ -1,18 +1,18 @@
-.. LibManager documentation master file, created by
-   sphinx-quickstart on Sat Dec 19 12:31:00 2026.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+LibManager
+==========
 
-LibManager documentation
-========================
-
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
-
+Documentação do código da aplicação LibManager.
 
 .. toctree::
-   :maxdepth: 4
-   :caption: Contents:
+   :maxdepth: 2
+   :caption: Módulos:
 
-   src
+   main
+   src.bd
+   src.utils
+   src.login
+   src.livros
+   src.socios
+   src.emprestimos
+   src.multas
+   src.reservas

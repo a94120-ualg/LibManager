@@ -1,5 +1,5 @@
-src.livros module
-=================
+Módulo Livros
+=============
 
 .. automodule:: src.livros
    :members:
