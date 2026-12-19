@@ -111,7 +111,15 @@ def listar_livros():
     mostrar_livros(livros)
 
 def editar_livro():
-   
+    """
+    Edita os dados de um livro.
+
+    Pede o ISBN do livro. No título, no autor e no género, carregar em
+    Enter mantém o valor atual. O ano e os exemplares são pedidos de
+    novo, mostrando o valor atual. Se o livro não existir, mostra um
+    erro.
+    """
+
     isbn = pedir_texto("ISBN do livro a editar: ")
     livro = procurar_livro(isbn)
     if livro is None:
@@ -137,6 +145,13 @@ def editar_livro():
 
 
 def remover_livro():
+    """
+    Remove um livro do catálogo, depois de pedir confirmação.
+
+    Se o livro tiver empréstimos ou reservas associados, não é removido
+    e é mostrada uma mensagem de erro.
+    """
+
     isbn = pedir_texto("ISBN do livro a remover: ")
     livro = procurar_livro(isbn)
     if livro is None:
