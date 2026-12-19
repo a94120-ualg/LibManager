@@ -1,9 +1,17 @@
-# codigo provisorio do main.py
+"""
+Ponto de entrada do LibManager: início de sessão e menus principais.
+
+:Version: 1.0
+:Authors: Gabriel Correia Felizardo
+"""
+
 from src import bd, login, livros, socios, emprestimos, multas, reservas
 from src.utils import pedir_inteiro, mostrar_erro
 
 
 def menu_bibliotecario():
+    """Mostra o menu principal do bibliotecário até terminar a sessão."""
+
     opcao = -1
     while opcao != 0:
         print("\n=== LibManager - Bibliotecário ===")
@@ -26,6 +34,13 @@ def menu_bibliotecario():
 
 
 def menu_socio(numero):
+    """
+    Mostra o menu principal do sócio até terminar a sessão.
+
+    :param numero: número do sócio com a sessão iniciada
+    :type numero: int
+    """
+
     opcao = -1
     while opcao != 0:
         print("\n=== LibManager - Sócio ===")
@@ -57,6 +72,14 @@ def menu_socio(numero):
 
 
 def main():
+    """
+    Arranca a aplicação.
+
+    Cria as tabelas, pede o início de sessão e abre o menu do perfil
+    respetivo. Quando o utilizador termina a sessão, volta ao ecrã de
+    entrada, até escolher sair.
+    """
+    
     bd.criar_tabelas()
     sessao = login.iniciar_sessao()
     while sessao is not None:
