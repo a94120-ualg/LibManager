@@ -1,9 +1,27 @@
+"""
+Gestão do catálogo de livros do LibManager.
+
+:Version: 1.0
+:Authors: David Pires Batista
+"""
+
+
+
 from src.bd import ligar
 from src.utils import pedir_texto, pedir_texto_ou_manter , pedir_inteiro, mostrar_erro
 import sqlite3
 from src.utils import confirmar
 
 def procurar_livro(isbn):
+    """
+    Procura um livro pelo ISBN.
+
+    :param isbn: ISBN do livro a procurar
+    :type isbn: str
+    :return: a linha do livro (com acesso pelo nome da coluna), ou None
+        se o livro não existir
+    :rtype: sqlite3.Row
+    """
     ligacao = ligar()
     livro = ligacao.execute(
         "SELECT * FROM livros WHERE isbn = ?", (isbn,)
@@ -12,6 +30,13 @@ def procurar_livro(isbn):
     return livro
 
 def adicionar_livro():
+    """
+    Pede os dados de um livro e regista-o no catálogo.
+
+    Pede o ISBN, o título, o autor, o género, o ano e o número de
+    exemplares. Se já existir um livro com esse ISBN, mostra um erro e
+    não regista nada.
+    """
     isbn = pedir_texto("ISBN: ")
     if procurar_livro(isbn) is not None:
         mostrar_erro("Já existe um livro com esse ISBN.")
@@ -32,6 +57,18 @@ def adicionar_livro():
     print("Livro adicionado com sucesso.")
 
 def exemplares_disponiveis(isbn):
+    """
+    Calcula quantos exemplares de um livro não estão emprestados.
+
+    Subtrai ao número de exemplares os empréstimos com estado "ativo".
+
+    :param isbn: ISBN do livro
+    :type isbn: str
+    :return: número de exemplares disponíveis, ou 0 se o livro não
+        existir
+    :rtype: int
+    """
+
     ligacao = ligar()
     consulta = (
         "SELECT l.exemplares - COUNT(e.id) AS disponiveis "
@@ -46,6 +83,15 @@ def exemplares_disponiveis(isbn):
     return linha["disponiveis"]
 
 def mostrar_livros(livros):
+    """
+    Mostra uma lista de livros em tabela, com os exemplares disponíveis.
+
+    Se a lista estiver vazia, mostra a mensagem "Nenhum livro
+    encontrado.".
+
+    :param livros: linhas da tabela livros a mostrar
+    :type livros: list
+    """
     if len(livros) == 0:
         print("Nenhum livro encontrado.")
         return
@@ -57,12 +103,15 @@ def mostrar_livros(livros):
 
 
 def listar_livros():
+    """Mostra todos os livros do catálogo, ordenados por título."""
+
     ligacao = ligar()
     livros = ligacao.execute("SELECT * FROM livros ORDER BY titulo").fetchall()
     ligacao.close()
     mostrar_livros(livros)
 
 def editar_livro():
+   
     isbn = pedir_texto("ISBN do livro a editar: ")
     livro = procurar_livro(isbn)
     if livro is None:
