@@ -78,7 +78,14 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de src.reservas</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">livros</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Gestão de reservas de livros do LibManager.</span>
+
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Gabriel Correia Felizardo</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">src</span><span class="w"> </span><span class="kn">import</span> <span class="n">livros</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pedir_texto</span><span class="p">,</span> <span class="n">hoje</span><span class="p">,</span> <span class="n">mostrar_erro</span><span class="p">,</span> <span class="n">pedir_inteiro</span>
 
@@ -86,6 +93,16 @@
 <div class="viewcode-block" id="reservar_livro">
 <a class="viewcode-back" href="../../src.reservas.html#src.reservas.reservar_livro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">reservar_livro</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Reserva um livro que não tem exemplares disponíveis.</span>
+
+<span class="sd">    Mostra um erro se o livro não existir, se estiver disponível ou se o</span>
+<span class="sd">    sócio já tiver reservado esse livro.</span>
+
+<span class="sd">    :param numero: número do sócio que reserva</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN: "</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">livros</span><span class="o">.</span><span class="n">procurar_livro</span><span class="p">(</span><span class="n">isbn</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">mostrar_erro</span><span class="p">(</span><span class="s2">"Livro não encontrado."</span><span class="p">)</span>
@@ -110,9 +127,17 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Livro reservado."</span><span class="p">)</span></div>
 
 
+
 <div class="viewcode-block" id="cancelar_reserva">
 <a class="viewcode-back" href="../../src.reservas.html#src.reservas.cancelar_reserva">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">cancelar_reserva</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Cancela uma reserva do sócio.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN: "</span><span class="p">)</span>
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">cursor</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
@@ -127,10 +152,16 @@
 
 
 
-
 <div class="viewcode-block" id="menu_reservas">
 <a class="viewcode-back" href="../../src.reservas.html#src.reservas.menu_reservas">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_reservas</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra o menu de reservas de um sócio.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+    
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Reservas ==="</span><span class="p">)</span>

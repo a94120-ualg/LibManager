@@ -78,7 +78,14 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de src.livros</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Gestão do catálogo de livros do LibManager.</span>
+
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: David Pires Batista</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pedir_texto</span><span class="p">,</span> <span class="n">pedir_texto_ou_manter</span> <span class="p">,</span> <span class="n">pedir_inteiro</span><span class="p">,</span> <span class="n">mostrar_erro</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">confirmar</span>
@@ -86,6 +93,16 @@
 <div class="viewcode-block" id="procurar_livro">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.procurar_livro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">procurar_livro</span><span class="p">(</span><span class="n">isbn</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Procura um livro pelo ISBN.</span>
+
+<span class="sd">    :param isbn: ISBN do livro a procurar</span>
+<span class="sd">    :type isbn: str</span>
+<span class="sd">    :return: a linha do livro (com acesso pelo nome da coluna), ou None</span>
+<span class="sd">        se o livro não existir</span>
+<span class="sd">    :rtype: sqlite3.Row</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">livro</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT * FROM livros WHERE isbn = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">isbn</span><span class="p">,)</span>
@@ -97,6 +114,14 @@
 <div class="viewcode-block" id="adicionar_livro">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.adicionar_livro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">adicionar_livro</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Pede os dados de um livro e regista-o no catálogo.</span>
+
+<span class="sd">    Pede o ISBN, o título, o autor, o género, o ano e o número de</span>
+<span class="sd">    exemplares. Se já existir um livro com esse ISBN, mostra um erro e</span>
+<span class="sd">    não regista nada.</span>
+<span class="sd">    """</span>
+
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN: "</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">procurar_livro</span><span class="p">(</span><span class="n">isbn</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">mostrar_erro</span><span class="p">(</span><span class="s2">"Já existe um livro com esse ISBN."</span><span class="p">)</span>
@@ -120,6 +145,18 @@
 <div class="viewcode-block" id="exemplares_disponiveis">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.exemplares_disponiveis">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">exemplares_disponiveis</span><span class="p">(</span><span class="n">isbn</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Calcula quantos exemplares de um livro não estão emprestados.</span>
+
+<span class="sd">    Subtrai ao número de exemplares os empréstimos com estado "ativo".</span>
+
+<span class="sd">    :param isbn: ISBN do livro</span>
+<span class="sd">    :type isbn: str</span>
+<span class="sd">    :return: número de exemplares disponíveis, ou 0 se o livro não</span>
+<span class="sd">        existir</span>
+<span class="sd">    :rtype: int</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">consulta</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s2">"SELECT l.exemplares - COUNT(e.id) AS disponiveis "</span>
@@ -137,6 +174,16 @@
 <div class="viewcode-block" id="mostrar_livros">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.mostrar_livros">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">mostrar_livros</span><span class="p">(</span><span class="n">livros</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra uma lista de livros em tabela, com os exemplares disponíveis.</span>
+
+<span class="sd">    Se a lista estiver vazia, mostra a mensagem "Nenhum livro</span>
+<span class="sd">    encontrado.".</span>
+
+<span class="sd">    :param livros: linhas da tabela livros a mostrar</span>
+<span class="sd">    :type livros: list</span>
+<span class="sd">    """</span>
+    
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">livros</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Nenhum livro encontrado."</span><span class="p">)</span>
         <span class="k">return</span>
@@ -151,6 +198,8 @@
 <div class="viewcode-block" id="listar_livros">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.listar_livros">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">listar_livros</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra todos os livros do catálogo, ordenados por título."""</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">livros</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM livros ORDER BY titulo"</span><span class="p">)</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
     <span class="n">ligacao</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -160,6 +209,15 @@
 <div class="viewcode-block" id="editar_livro">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.editar_livro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">editar_livro</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Edita os dados de um livro.</span>
+
+<span class="sd">    Pede o ISBN do livro. No título, no autor e no género, carregar em</span>
+<span class="sd">    Enter mantém o valor atual. O ano e os exemplares são pedidos de</span>
+<span class="sd">    novo, mostrando o valor atual. Se o livro não existir, mostra um</span>
+<span class="sd">    erro.</span>
+<span class="sd">    """</span>
+
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN do livro a editar: "</span><span class="p">)</span>
     <span class="n">livro</span> <span class="o">=</span> <span class="n">procurar_livro</span><span class="p">(</span><span class="n">isbn</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">livro</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -188,6 +246,13 @@
 <div class="viewcode-block" id="remover_livro">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.remover_livro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">remover_livro</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Remove um livro do catálogo, depois de pedir confirmação.</span>
+
+<span class="sd">    Se o livro tiver empréstimos ou reservas associados, não é removido</span>
+<span class="sd">    e é mostrada uma mensagem de erro.</span>
+<span class="sd">    """</span>
+
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN do livro a remover: "</span><span class="p">)</span>
     <span class="n">livro</span> <span class="o">=</span> <span class="n">procurar_livro</span><span class="p">(</span><span class="n">isbn</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">livro</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -208,6 +273,13 @@
 <div class="viewcode-block" id="pesquisar_por_titulo">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.pesquisar_por_titulo">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pesquisar_por_titulo</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os livros cujo título contém o texto indicado.</span>
+
+<span class="sd">    A pesquisa não distingue maiúsculas de minúsculas em letras sem</span>
+<span class="sd">    acento.</span>
+<span class="sd">    """</span>
+
     <span class="n">texto</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"Título: "</span><span class="p">)</span>
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">livros</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
@@ -218,9 +290,16 @@
     <span class="n">mostrar_livros</span><span class="p">(</span><span class="n">livros</span><span class="p">)</span></div>
 
 
+
 <div class="viewcode-block" id="pesquisar_por_autor">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.pesquisar_por_autor">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pesquisar_por_autor</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os livros cujo autor contém o texto indicado.</span>
+
+<span class="sd">    A pesquisa não distingue maiúsculas de minúsculas em letras sem</span>
+<span class="sd">    acento.</span>
+<span class="sd">    """</span>
     <span class="n">texto</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"Autor: "</span><span class="p">)</span>
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">livros</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
@@ -235,6 +314,8 @@
 <div class="viewcode-block" id="filtrar_por_genero">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.filtrar_por_genero">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">filtrar_por_genero</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra os livros cujo género contém o texto indicado."""</span>
+
     <span class="n">texto</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"Género: "</span><span class="p">)</span>
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">livros</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
@@ -246,12 +327,11 @@
 
 
 
-
-<span class="c1"># Gestão dos livros.</span>
-
 <div class="viewcode-block" id="menu_livros">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.menu_livros">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_livros</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra o menu de livros do bibliotecário até escolher voltar."""</span>
+
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Livros ==="</span><span class="p">)</span>
@@ -276,9 +356,12 @@
             <span class="n">mostrar_erro</span><span class="p">(</span><span class="s2">"Opção inválida."</span><span class="p">)</span></div>
 
 
+
 <div class="viewcode-block" id="menu_pesquisa">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.menu_pesquisa">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_pesquisa</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra o menu de pesquisa de livros do sócio até escolher voltar."""</span>
+
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Pesquisar livros ==="</span><span class="p">)</span>
@@ -298,10 +381,16 @@
 
 
 
-
 <div class="viewcode-block" id="ver_historico_livro">
 <a class="viewcode-back" href="../../src.livros.html#src.livros.ver_historico_livro">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">ver_historico_livro</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os empréstimos já feitos de um livro.</span>
+
+<span class="sd">    Pede o ISBN. Para cada empréstimo mostra o sócio, as datas de</span>
+<span class="sd">    empréstimo e de devolução e o estado, do mais recente para o mais</span>
+<span class="sd">    antigo.</span>
+<span class="sd">    """</span>
     <span class="n">isbn</span> <span class="o">=</span> <span class="n">pedir_texto</span><span class="p">(</span><span class="s2">"ISBN do livro: "</span><span class="p">)</span>
     <span class="n">livro</span> <span class="o">=</span> <span class="n">procurar_livro</span><span class="p">(</span><span class="n">isbn</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">livro</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -324,9 +413,7 @@
         <span class="k">if</span> <span class="n">devolucao</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">devolucao</span> <span class="o">=</span> <span class="s2">"em curso"</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">registo</span><span class="p">[</span><span class="s1">'nome'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}{</span><span class="n">registo</span><span class="p">[</span><span class="s1">'data_emprestimo'</span><span class="p">]</span><span class="si">}</span><span class="s2"> - "</span>
-              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">devolucao</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">registo</span><span class="p">[</span><span class="s1">'estado'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>	</div>
-
-
+              <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">devolucao</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">registo</span><span class="p">[</span><span class="s1">'estado'</span><span class="p">]</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span></div>
 
 </pre></div>
 

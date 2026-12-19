@@ -78,15 +78,31 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de src.multas</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Gestão de atrasos e multas do LibManager.</span>
+
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Gabriel Correia Felizardo</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">hoje</span><span class="p">,</span> <span class="n">dias_entre</span><span class="p">,</span> <span class="n">pedir_inteiro</span><span class="p">,</span> <span class="n">mostrar_erro</span>
 
-<span class="n">TAXA_DIARIA</span> <span class="o">=</span> <span class="mf">0.10</span>
+<span class="n">TAXA_DIARIA</span> <span class="o">=</span> <span class="mf">0.10</span> <span class="c1">#: float: valor da multa por cada dia de atraso, em euros.</span>
 
 
 <div class="viewcode-block" id="calcular_multa">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.calcular_multa">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">calcular_multa</span><span class="p">(</span><span class="n">dias_atraso</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Calcula o valor da multa para um número de dias de atraso.</span>
+
+<span class="sd">    :param dias_atraso: dias de atraso na devolução</span>
+<span class="sd">    :type dias_atraso: int</span>
+<span class="sd">    :return: valor da multa, em euros</span>
+<span class="sd">    :rtype: float</span>
+<span class="sd">    """</span>
+
     <span class="k">return</span> <span class="n">dias_atraso</span> <span class="o">*</span> <span class="n">TAXA_DIARIA</span></div>
 
 
@@ -94,6 +110,13 @@
 <div class="viewcode-block" id="procurar_atrasos">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.procurar_atrasos">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">procurar_atrasos</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Procura os empréstimos ativos cujo prazo de devolução já passou.</span>
+
+<span class="sd">    :return: linhas dos empréstimos em atraso</span>
+<span class="sd">    :rtype: list</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">consulta</span> <span class="o">=</span> <span class="p">(</span>
         <span class="s2">"SELECT e.id, e.socio, l.titulo, e.data_prevista "</span>
@@ -107,10 +130,15 @@
 
 
 
-
 <div class="viewcode-block" id="listar_atrasos">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.listar_atrasos">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">listar_atrasos</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra os empréstimos em atraso.</span>
+
+<span class="sd">    Para cada um mostra o sócio, o livro, o prazo e os dias de atraso.</span>
+<span class="sd">    """</span>
+
     <span class="n">atrasos</span> <span class="o">=</span> <span class="n">procurar_atrasos</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">atrasos</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Não há empréstimos em atraso."</span><span class="p">)</span>
@@ -123,10 +151,10 @@
 
 
 
-
 <div class="viewcode-block" id="calcular_multas">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.calcular_multas">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">calcular_multas</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Mostra a multa correspondente a cada empréstimo em atraso."""</span>
     <span class="n">atrasos</span> <span class="o">=</span> <span class="n">procurar_atrasos</span><span class="p">()</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">atrasos</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Não há empréstimos em atraso."</span><span class="p">)</span>
@@ -137,10 +165,20 @@
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Sócio </span><span class="si">{</span><span class="n">atraso</span><span class="p">[</span><span class="s1">'socio'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">dias</span><span class="si">}</span><span class="s2"> dias x </span><span class="si">{</span><span class="n">TAXA_DIARIA</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> € "</span>
               <span class="sa">f</span><span class="s2">"= </span><span class="si">{</span><span class="n">valor</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> €"</span><span class="p">)</span></div>
 
-        
+
+
 <div class="viewcode-block" id="gerar_multa">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.gerar_multa">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">gerar_multa</span><span class="p">(</span><span class="n">id_emprestimo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Cria a multa de um empréstimo devolvido depois do prazo.</span>
+
+<span class="sd">    Se a devolução tiver sido dentro do prazo, não cria nenhuma multa.</span>
+
+<span class="sd">    :param id_emprestimo: número do empréstimo devolvido</span>
+<span class="sd">    :type id_emprestimo: int</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">emprestimo</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT * FROM emprestimos WHERE id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">id_emprestimo</span><span class="p">,)</span>
@@ -161,6 +199,13 @@
 <div class="viewcode-block" id="consultar_multas_socio">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.consultar_multas_socio">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">consultar_multas_socio</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra as multas por pagar de um sócio e o total em dívida.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">pendentes</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT id, valor FROM multas WHERE socio = ? AND paga = 0"</span><span class="p">,</span> <span class="p">(</span><span class="n">numero</span><span class="p">,)</span>
@@ -180,6 +225,15 @@
 <div class="viewcode-block" id="socio_tem_multas">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.socio_tem_multas">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">socio_tem_multas</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Indica se um sócio tem multas por pagar.</span>
+
+<span class="sd">    :param numero: número do sócio</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    :return: True se o sócio tiver pelo menos uma multa por pagar</span>
+<span class="sd">    :rtype: bool</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">linha</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT COUNT(*) AS total FROM multas WHERE socio = ? AND paga = 0"</span><span class="p">,</span>
@@ -189,9 +243,17 @@
     <span class="k">return</span> <span class="n">linha</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span></div>
 
 
+
 <div class="viewcode-block" id="registar_pagamento">
 <a class="viewcode-back" href="../../src.multas.html#src.multas.registar_pagamento">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">registar_pagamento</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Marca como paga uma multa de um sócio.</span>
+
+<span class="sd">    Pede o número do sócio, mostra as multas por pagar e pede o número</span>
+<span class="sd">    da multa a pagar.</span>
+<span class="sd">    """</span>
+
     <span class="n">numero</span> <span class="o">=</span> <span class="n">pedir_inteiro</span><span class="p">(</span><span class="s2">"Nº de sócio: "</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">socio_tem_multas</span><span class="p">(</span><span class="n">numero</span><span class="p">):</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"O sócio não tem multas por pagar."</span><span class="p">)</span>
@@ -218,6 +280,7 @@
 <a class="viewcode-back" href="../../src.multas.html#src.multas.menu_atrasos">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">menu_atrasos</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""Mostra o menu de atrasos e multas do bibliotecário."""</span>
+    
     <span class="n">opcao</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
     <span class="k">while</span> <span class="n">opcao</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Atrasos e multas ==="</span><span class="p">)</span>

@@ -53,6 +53,7 @@
 <li class="toctree-l1"><a class="reference internal" href="src.socios.html">Módulo Sócios</a></li>
 <li class="toctree-l1"><a class="reference internal" href="src.emprestimos.html">Módulo Empréstimos</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Módulo Multas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#src.multas.TAXA_DIARIA"><code class="docutils literal notranslate"><span class="pre">TAXA_DIARIA</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.multas.calcular_multa"><code class="docutils literal notranslate"><span class="pre">calcular_multa()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.multas.calcular_multas"><code class="docutils literal notranslate"><span class="pre">calcular_multas()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.multas.consultar_multas_socio"><code class="docutils literal notranslate"><span class="pre">consultar_multas_socio()</span></code></a></li>
@@ -93,30 +94,73 @@
              
   <section id="module-src.multas">
 <span id="modulo-multas"></span><h1>Módulo Multas<a class="headerlink" href="#module-src.multas" title="Link to this heading"></a></h1>
+<p>Gestão de atrasos e multas do LibManager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gabriel Correia Felizardo</p>
+</dd>
+</dl>
+<dl class="py data">
+<dt class="sig sig-object py" id="src.multas.TAXA_DIARIA">
+<span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">TAXA_DIARIA</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.1</span></span><a class="headerlink" href="#src.multas.TAXA_DIARIA" title="Link to this definition"></a></dt>
+<dd><p>float: valor da multa por cada dia de atraso, em euros.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.calcular_multa">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">calcular_multa</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dias_atraso</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#calcular_multa"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.calcular_multa" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Calcula o valor da multa para um número de dias de atraso.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dias_atraso</strong> (<em>int</em>) – dias de atraso na devolução</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>valor da multa, em euros</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.calcular_multas">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">calcular_multas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#calcular_multas"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.calcular_multas" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra a multa correspondente a cada empréstimo em atraso.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.consultar_multas_socio">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">consultar_multas_socio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#consultar_multas_socio"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.consultar_multas_socio" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra as multas por pagar de um sócio e o total em dívida.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.gerar_multa">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">gerar_multa</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id_emprestimo</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#gerar_multa"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.gerar_multa" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Cria a multa de um empréstimo devolvido depois do prazo.</p>
+<p>Se a devolução tiver sido dentro do prazo, não cria nenhuma multa.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>id_emprestimo</strong> (<em>int</em>) – número do empréstimo devolvido</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.listar_atrasos">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">listar_atrasos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#listar_atrasos"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.listar_atrasos" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra os empréstimos em atraso.</p>
+<p>Para cada um mostra o sócio, o livro, o prazo e os dias de atraso.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.menu_atrasos">
@@ -127,17 +171,41 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.procurar_atrasos">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">procurar_atrasos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#procurar_atrasos"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.procurar_atrasos" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Procura os empréstimos ativos cujo prazo de devolução já passou.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>linhas dos empréstimos em atraso</p>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.registar_pagamento">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">registar_pagamento</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#registar_pagamento"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.registar_pagamento" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Marca como paga uma multa de um sócio.</p>
+<p>Pede o número do sócio, mostra as multas por pagar e pede o número
+da multa a pagar.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.multas.socio_tem_multas">
 <span class="sig-prename descclassname"><span class="pre">src.multas.</span></span><span class="sig-name descname"><span class="pre">socio_tem_multas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/multas.html#socio_tem_multas"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.multas.socio_tem_multas" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Indica se um sócio tem multas por pagar.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>numero</strong> (<em>int</em>) – número do sócio</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>True se o sócio tiver pelo menos uma multa por pagar</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
 
 </section>
 

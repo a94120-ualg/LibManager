@@ -47,6 +47,7 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="main.html">Módulo Main</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Módulo BD</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#src.bd.CAMINHO_BD"><code class="docutils literal notranslate"><span class="pre">CAMINHO_BD</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.bd.criar_tabelas"><code class="docutils literal notranslate"><span class="pre">criar_tabelas()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="#src.bd.ligar"><code class="docutils literal notranslate"><span class="pre">ligar()</span></code></a></li>
 </ul>
@@ -86,15 +87,44 @@
              
   <section id="module-src.bd">
 <span id="modulo-bd"></span><h1>Módulo BD<a class="headerlink" href="#module-src.bd" title="Link to this heading"></a></h1>
+<p>Acesso à base de dados SQLite do LibManager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gabriel Correia Felizardo</p>
+</dd>
+</dl>
+<dl class="py data">
+<dt class="sig sig-object py" id="src.bd.CAMINHO_BD">
+<span class="sig-prename descclassname"><span class="pre">src.bd.</span></span><span class="sig-name descname"><span class="pre">CAMINHO_BD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'libmanager.db'</span></span><a class="headerlink" href="#src.bd.CAMINHO_BD" title="Link to this definition"></a></dt>
+<dd><p>str: ficheiro da base de dados</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="src.bd.criar_tabelas">
 <span class="sig-prename descclassname"><span class="pre">src.bd.</span></span><span class="sig-name descname"><span class="pre">criar_tabelas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/bd.html#criar_tabelas"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.bd.criar_tabelas" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Cria as tabelas da base de dados que ainda não existam.</p>
+<p>É chamada no arranque da aplicação. Se as tabelas já existirem, não
+altera os dados.</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.bd.ligar">
 <span class="sig-prename descclassname"><span class="pre">src.bd.</span></span><span class="sig-name descname"><span class="pre">ligar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/bd.html#ligar"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.bd.ligar" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Abre a ligação à base de dados.</p>
+<p>As linhas devolvidas pelas consultas podem ser acedidas pelo nome da
+coluna e as chaves estrangeiras ficam ativas.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ligação à base de dados libmanager.db</p>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>sqlite3.Connection</p>
+</dd>
+</dl>
+</dd></dl>
 
 </section>
 
