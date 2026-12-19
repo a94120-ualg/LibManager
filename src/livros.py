@@ -1,11 +1,9 @@
 """
 Gestão do catálogo de livros do LibManager.
 
-:Version: 1.0
-:Authors: David Pires Batista
+:Versão: 1.0
+:Autores: David Pires Batista
 """
-
-
 
 from src.bd import ligar
 from src.utils import pedir_texto, pedir_texto_ou_manter , pedir_inteiro, mostrar_erro
@@ -22,6 +20,7 @@ def procurar_livro(isbn):
         se o livro não existir
     :rtype: sqlite3.Row
     """
+
     ligacao = ligar()
     livro = ligacao.execute(
         "SELECT * FROM livros WHERE isbn = ?", (isbn,)
@@ -37,6 +36,7 @@ def adicionar_livro():
     exemplares. Se já existir um livro com esse ISBN, mostra um erro e
     não regista nada.
     """
+
     isbn = pedir_texto("ISBN: ")
     if procurar_livro(isbn) is not None:
         mostrar_erro("Já existe um livro com esse ISBN.")
@@ -92,6 +92,7 @@ def mostrar_livros(livros):
     :param livros: linhas da tabela livros a mostrar
     :type livros: list
     """
+    
     if len(livros) == 0:
         print("Nenhum livro encontrado.")
         return
@@ -185,6 +186,7 @@ def pesquisar_por_titulo():
     ligacao.close()
     mostrar_livros(livros)
 
+
 def pesquisar_por_autor():
     """
     Mostra os livros cujo autor contém o texto indicado.
@@ -204,6 +206,7 @@ def pesquisar_por_autor():
 
 def filtrar_por_genero():
     """Mostra os livros cujo género contém o texto indicado."""
+
     texto = pedir_texto("Género: ")
     ligacao = ligar()
     livros = ligacao.execute(
@@ -214,11 +217,9 @@ def filtrar_por_genero():
     mostrar_livros(livros)
 
 
-
-# Gestão dos livros.
-
 def menu_livros():
     """Mostra o menu de livros do bibliotecário até escolher voltar."""
+
     opcao = -1
     while opcao != 0:
         print("\n=== Livros ===")
@@ -294,5 +295,4 @@ def ver_historico_livro():
         if devolucao is None:
             devolucao = "em curso"
         print(f"{registo['nome']:<20}{registo['data_emprestimo']} - "
-              f"{devolucao} ({registo['estado']})")	
-
+              f"{devolucao} ({registo['estado']})")

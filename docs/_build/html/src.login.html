@@ -87,20 +87,59 @@
              
   <section id="module-src.login">
 <span id="modulo-login"></span><h1>Módulo Login<a class="headerlink" href="#module-src.login" title="Link to this heading"></a></h1>
+<p>Início de sessão no LibManager.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Versão<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1.0</p>
+</dd>
+<dt class="field-even">Autores<span class="colon">:</span></dt>
+<dd class="field-even"><p>Gabriel Correia Felizardo</p>
+</dd>
+</dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="src.login.criar_bibliotecario_por_defeito">
 <span class="sig-prename descclassname"><span class="pre">src.login.</span></span><span class="sig-name descname"><span class="pre">criar_bibliotecario_por_defeito</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/login.html#criar_bibliotecario_por_defeito"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.login.criar_bibliotecario_por_defeito" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Cria o bibliotecário por defeito, se ainda não existir nenhum.</p>
+<p>O bibliotecário criado tem o número 1 e a palavra-passe «admin».</p>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.login.iniciar_sessao">
 <span class="sig-prename descclassname"><span class="pre">src.login.</span></span><span class="sig-name descname"><span class="pre">iniciar_sessao</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/login.html#iniciar_sessao"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.login.iniciar_sessao" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Mostra o ecrã de entrada e inicia a sessão de um utilizador.</p>
+<p>Pergunta o perfil, o número e a palavra-passe, e repete a pergunta
+se as credenciais estiverem erradas.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dicionário com as chaves «perfil» e «numero», ou None se o
+utilizador escolher sair</p>
+</dd>
+<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="src.login.verificar_credenciais">
 <span class="sig-prename descclassname"><span class="pre">src.login.</span></span><span class="sig-name descname"><span class="pre">verificar_credenciais</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">perfil</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numero</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">palavra_passe</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/src/login.html#verificar_credenciais"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#src.login.verificar_credenciais" title="Link to this definition"></a></dt>
-<dd></dd></dl>
+<dd><p>Verifica o número e a palavra-passe de um utilizador.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>perfil</strong> (<em>str</em>) – «bibliotecario» ou «socio»</p></li>
+<li><p><strong>numero</strong> (<em>int</em>) – número do utilizador</p></li>
+<li><p><strong>palavra_passe</strong> (<em>str</em>) – palavra-passe escrita</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>True se o número e a palavra-passe existirem nesse perfil</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
 
 </section>
 

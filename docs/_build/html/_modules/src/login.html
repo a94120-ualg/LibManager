@@ -78,7 +78,13 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de src.login</h1><div class="highlight"><pre>
-<span></span><span class="c1">#codigo ainda provisório</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Início de sessão no LibManager.</span>
+
+<span class="sd">:Versão: 1.0</span>
+<span class="sd">:Autores: Gabriel Correia Felizardo</span>
+<span class="sd">"""</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">pedir_inteiro</span><span class="p">,</span> <span class="n">mostrar_erro</span><span class="p">,</span> <span class="n">pedir_texto</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">src.bd</span><span class="w"> </span><span class="kn">import</span> <span class="n">ligar</span>
 
@@ -86,6 +92,17 @@
 <div class="viewcode-block" id="iniciar_sessao">
 <a class="viewcode-back" href="../../src.login.html#src.login.iniciar_sessao">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">iniciar_sessao</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Mostra o ecrã de entrada e inicia a sessão de um utilizador.</span>
+
+<span class="sd">    Pergunta o perfil, o número e a palavra-passe, e repete a pergunta</span>
+<span class="sd">    se as credenciais estiverem erradas.</span>
+
+<span class="sd">    :return: dicionário com as chaves "perfil" e "numero", ou None se o</span>
+<span class="sd">        utilizador escolher sair</span>
+<span class="sd">    :rtype: dict</span>
+<span class="sd">    """</span>
+
     <span class="n">criar_bibliotecario_por_defeito</span><span class="p">()</span>
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== LibManager ==="</span><span class="p">)</span>
@@ -111,10 +128,15 @@
 
 
 
-
 <div class="viewcode-block" id="criar_bibliotecario_por_defeito">
 <a class="viewcode-back" href="../../src.login.html#src.login.criar_bibliotecario_por_defeito">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">criar_bibliotecario_por_defeito</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Cria o bibliotecário por defeito, se ainda não existir nenhum.</span>
+
+<span class="sd">    O bibliotecário criado tem o número 1 e a palavra-passe "admin".</span>
+<span class="sd">    """</span>
+    
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="n">linha</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
         <span class="s2">"SELECT COUNT(*) AS total FROM bibliotecarios"</span>
@@ -132,6 +154,19 @@
 <div class="viewcode-block" id="verificar_credenciais">
 <a class="viewcode-back" href="../../src.login.html#src.login.verificar_credenciais">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">verificar_credenciais</span><span class="p">(</span><span class="n">perfil</span><span class="p">,</span> <span class="n">numero</span><span class="p">,</span> <span class="n">palavra_passe</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Verifica o número e a palavra-passe de um utilizador.</span>
+
+<span class="sd">    :param perfil: "bibliotecario" ou "socio"</span>
+<span class="sd">    :type perfil: str</span>
+<span class="sd">    :param numero: número do utilizador</span>
+<span class="sd">    :type numero: int</span>
+<span class="sd">    :param palavra_passe: palavra-passe escrita</span>
+<span class="sd">    :type palavra_passe: str</span>
+<span class="sd">    :return: True se o número e a palavra-passe existirem nesse perfil</span>
+<span class="sd">    :rtype: bool</span>
+<span class="sd">    """</span>
+
     <span class="n">ligacao</span> <span class="o">=</span> <span class="n">ligar</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">perfil</span> <span class="o">==</span> <span class="s2">"bibliotecario"</span><span class="p">:</span>
         <span class="n">utilizador</span> <span class="o">=</span> <span class="n">ligacao</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>

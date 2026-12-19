@@ -2,9 +2,10 @@
 """
 Gestão de empréstimos e de pedidos de renovação do LibManager.
 
-:Version: 1.0
-:Authors: Francisco Sequeira Caetano Paulos
+:Versão: 1.0
+:Autores: Francisco Sequeira Caetano Paulos
 """
+
 from src import livros, socios, multas
 from src.bd import ligar
 from src.utils import pedir_texto, pedir_inteiro, hoje, somar_dias, mostrar_erro
@@ -21,6 +22,7 @@ def contar_emprestimos_ativos(numero):
     :return: número de empréstimos com estado "ativo"
     :rtype: int
     """
+
     ligacao = ligar()
     linha = ligacao.execute(
         "SELECT COUNT(*) AS total FROM emprestimos "
@@ -40,6 +42,7 @@ def pedir_renovacao(numero):
     :param numero: número do sócio
     :type numero: int
     """
+
     listar_emprestimos_ativos(numero)
     id_emprestimo = pedir_inteiro("Nº do empréstimo a renovar (0 para voltar): ")
     if id_emprestimo == 0:
@@ -71,7 +74,6 @@ def pedir_renovacao(numero):
     print("Pedido enviado. Aguarde a resposta do bibliotecário.")
 
 
-
 def registar_emprestimo():
     """
     Regista o empréstimo de um livro a um sócio.
@@ -85,6 +87,7 @@ def registar_emprestimo():
 
     Se for aceite, a data de devolução é a de hoje mais PRAZO_DIAS dias.
     """
+
     numero = pedir_inteiro("Nº de sócio: ")
     socio = socios.procurar_socio(numero)
     if socio is None:
@@ -113,7 +116,6 @@ def registar_emprestimo():
     ligacao.commit()
     ligacao.close()
     print("Empréstimo registado. Devolução até " + data_prevista + ".")
-
 
 
 def procurar_emprestimo_ativo(isbn, numero):
@@ -188,6 +190,7 @@ def cancelar_emprestimo():
 
 def menu_emprestimos():
     """Mostra o menu de empréstimos do bibliotecário até escolher voltar."""
+
     opcao = -1
     while opcao != 0:
         print("\n=== Empréstimos ===")
@@ -239,7 +242,6 @@ def listar_emprestimos_ativos(numero):
               f"devolver até {ativo['data_prevista']}")
 
 
-
 def definir_limite_socio():
     """
     Define o número máximo de livros que um sócio pode ter emprestados.
@@ -272,7 +274,6 @@ def ver_pedidos_socio(numero):
     :param numero: número do sócio
     :type numero: int
     """
-
 
     ligacao = ligar()
     consulta = (

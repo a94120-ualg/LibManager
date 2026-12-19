@@ -1,8 +1,8 @@
 """
 Gestão de atrasos e multas do LibManager.
 
-:Version: 1.0
-:Authors: Gabriel Correia Felizardo
+:Versão: 1.0
+:Autores: Gabriel Correia Felizardo
 """
 
 from src.bd import ligar
@@ -44,7 +44,6 @@ def procurar_atrasos():
     return atrasos
 
 
-
 def listar_atrasos():
     """
     Mostra os empréstimos em atraso.
@@ -63,7 +62,6 @@ def listar_atrasos():
               f"{atraso['data_prevista']:<12}{dias}")
 
 
-
 def calcular_multas():
     """Mostra a multa correspondente a cada empréstimo em atraso."""
     atrasos = procurar_atrasos()
@@ -75,7 +73,8 @@ def calcular_multas():
         valor = calcular_multa(dias)
         print(f"Sócio {atraso['socio']}: {dias} dias x {TAXA_DIARIA:.2f} € "
               f"= {valor:.2f} €")
-        
+
+
 def gerar_multa(id_emprestimo):
     """
     Cria a multa de um empréstimo devolvido depois do prazo.
@@ -143,6 +142,7 @@ def socio_tem_multas(numero):
     ligacao.close()
     return linha["total"] > 0
 
+
 def registar_pagamento():
     """
     Marca como paga uma multa de um sócio.
@@ -174,6 +174,7 @@ def registar_pagamento():
 
 def menu_atrasos():
     """Mostra o menu de atrasos e multas do bibliotecário."""
+    
     opcao = -1
     while opcao != 0:
         print("\n=== Atrasos e multas ===")
