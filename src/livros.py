@@ -169,6 +169,13 @@ def remover_livro():
     ligacao.close()
 
 def pesquisar_por_titulo():
+    """
+    Mostra os livros cujo título contém o texto indicado.
+
+    A pesquisa não distingue maiúsculas de minúsculas em letras sem
+    acento.
+    """
+
     texto = pedir_texto("Título: ")
     ligacao = ligar()
     livros = ligacao.execute(
@@ -179,6 +186,12 @@ def pesquisar_por_titulo():
     mostrar_livros(livros)
 
 def pesquisar_por_autor():
+    """
+    Mostra os livros cujo autor contém o texto indicado.
+
+    A pesquisa não distingue maiúsculas de minúsculas em letras sem
+    acento.
+    """
     texto = pedir_texto("Autor: ")
     ligacao = ligar()
     livros = ligacao.execute(
@@ -190,6 +203,7 @@ def pesquisar_por_autor():
 
 
 def filtrar_por_genero():
+    """Mostra os livros cujo género contém o texto indicado."""
     texto = pedir_texto("Género: ")
     ligacao = ligar()
     livros = ligacao.execute(
@@ -204,6 +218,7 @@ def filtrar_por_genero():
 # Gestão dos livros.
 
 def menu_livros():
+    """Mostra o menu de livros do bibliotecário até escolher voltar."""
     opcao = -1
     while opcao != 0:
         print("\n=== Livros ===")
@@ -227,7 +242,10 @@ def menu_livros():
         elif opcao != 0:
             mostrar_erro("Opção inválida.")
 
+
 def menu_pesquisa():
+    """Mostra o menu de pesquisa de livros do sócio até escolher voltar."""
+
     opcao = -1
     while opcao != 0:
         print("\n=== Pesquisar livros ===")
@@ -246,8 +264,14 @@ def menu_pesquisa():
             mostrar_erro("Opção inválida.")
 
 
-
 def ver_historico_livro():
+    """
+    Mostra os empréstimos já feitos de um livro.
+
+    Pede o ISBN. Para cada empréstimo mostra o sócio, as datas de
+    empréstimo e de devolução e o estado, do mais recente para o mais
+    antigo.
+    """
     isbn = pedir_texto("ISBN do livro: ")
     livro = procurar_livro(isbn)
     if livro is None:
@@ -271,5 +295,4 @@ def ver_historico_livro():
             devolucao = "em curso"
         print(f"{registo['nome']:<20}{registo['data_emprestimo']} - "
               f"{devolucao} ({registo['estado']})")	
-
 
