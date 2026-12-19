@@ -1,9 +1,27 @@
+"""
+Gestão do catálogo de livros do LibManager.
+
+:Version: 1.0
+:Authors: David Pires Batista
+"""
+
+
+
 from src.bd import ligar
 from src.utils import pedir_texto, pedir_texto_ou_manter , pedir_inteiro, mostrar_erro
 import sqlite3
 from src.utils import confirmar
 
 def procurar_livro(isbn):
+    """
+    Procura um livro pelo ISBN.
+
+    :param isbn: ISBN do livro a procurar
+    :type isbn: str
+    :return: a linha do livro (com acesso pelo nome da coluna), ou None
+        se o livro não existir
+    :rtype: sqlite3.Row
+    """
     ligacao = ligar()
     livro = ligacao.execute(
         "SELECT * FROM livros WHERE isbn = ?", (isbn,)
@@ -12,6 +30,13 @@ def procurar_livro(isbn):
     return livro
 
 def adicionar_livro():
+    """
+    Pede os dados de um livro e regista-o no catálogo.
+
+    Pede o ISBN, o título, o autor, o género, o ano e o número de
+    exemplares. Se já existir um livro com esse ISBN, mostra um erro e
+    não regista nada.
+    """
     isbn = pedir_texto("ISBN: ")
     if procurar_livro(isbn) is not None:
         mostrar_erro("Já existe um livro com esse ISBN.")
@@ -32,6 +57,18 @@ def adicionar_livro():
     print("Livro adicionado com sucesso.")
 
 def exemplares_disponiveis(isbn):
+    """
+    Calcula quantos exemplares de um livro não estão emprestados.
+
+    Subtrai ao número de exemplares os empréstimos com estado "ativo".
+
+    :param isbn: ISBN do livro
+    :type isbn: str
+    :return: número de exemplares disponíveis, ou 0 se o livro não
+        existir
+    :rtype: int
+    """
+
     ligacao = ligar()
     consulta = (
         "SELECT l.exemplares - COUNT(e.id) AS disponiveis "
@@ -46,6 +83,15 @@ def exemplares_disponiveis(isbn):
     return linha["disponiveis"]
 
 def mostrar_livros(livros):
+    """
+    Mostra uma lista de livros em tabela, com os exemplares disponíveis.
+
+    Se a lista estiver vazia, mostra a mensagem "Nenhum livro
+    encontrado.".
+
+    :param livros: linhas da tabela livros a mostrar
+    :type livros: list
+    """
     if len(livros) == 0:
         print("Nenhum livro encontrado.")
         return
@@ -57,12 +103,23 @@ def mostrar_livros(livros):
 
 
 def listar_livros():
+    """Mostra todos os livros do catálogo, ordenados por título."""
+
     ligacao = ligar()
     livros = ligacao.execute("SELECT * FROM livros ORDER BY titulo").fetchall()
     ligacao.close()
     mostrar_livros(livros)
 
 def editar_livro():
+    """
+    Edita os dados de um livro.
+
+    Pede o ISBN do livro. No título, no autor e no género, carregar em
+    Enter mantém o valor atual. O ano e os exemplares são pedidos de
+    novo, mostrando o valor atual. Se o livro não existir, mostra um
+    erro.
+    """
+
     isbn = pedir_texto("ISBN do livro a editar: ")
     livro = procurar_livro(isbn)
     if livro is None:
@@ -88,6 +145,13 @@ def editar_livro():
 
 
 def remover_livro():
+    """
+    Remove um livro do catálogo, depois de pedir confirmação.
+
+    Se o livro tiver empréstimos ou reservas associados, não é removido
+    e é mostrada uma mensagem de erro.
+    """
+
     isbn = pedir_texto("ISBN do livro a remover: ")
     livro = procurar_livro(isbn)
     if livro is None:
@@ -105,6 +169,13 @@ def remover_livro():
     ligacao.close()
 
 def pesquisar_por_titulo():
+    """
+    Mostra os livros cujo título contém o texto indicado.
+
+    A pesquisa não distingue maiúsculas de minúsculas em letras sem
+    acento.
+    """
+
     texto = pedir_texto("Título: ")
     ligacao = ligar()
     livros = ligacao.execute(
@@ -115,6 +186,12 @@ def pesquisar_por_titulo():
     mostrar_livros(livros)
 
 def pesquisar_por_autor():
+    """
+    Mostra os livros cujo autor contém o texto indicado.
+
+    A pesquisa não distingue maiúsculas de minúsculas em letras sem
+    acento.
+    """
     texto = pedir_texto("Autor: ")
     ligacao = ligar()
     livros = ligacao.execute(
@@ -126,6 +203,7 @@ def pesquisar_por_autor():
 
 
 def filtrar_por_genero():
+    """Mostra os livros cujo género contém o texto indicado."""
     texto = pedir_texto("Género: ")
     ligacao = ligar()
     livros = ligacao.execute(
@@ -140,6 +218,7 @@ def filtrar_por_genero():
 # Gestão dos livros.
 
 def menu_livros():
+    """Mostra o menu de livros do bibliotecário até escolher voltar."""
     opcao = -1
     while opcao != 0:
         print("\n=== Livros ===")
@@ -163,7 +242,10 @@ def menu_livros():
         elif opcao != 0:
             mostrar_erro("Opção inválida.")
 
+
 def menu_pesquisa():
+    """Mostra o menu de pesquisa de livros do sócio até escolher voltar."""
+
     opcao = -1
     while opcao != 0:
         print("\n=== Pesquisar livros ===")
@@ -182,8 +264,14 @@ def menu_pesquisa():
             mostrar_erro("Opção inválida.")
 
 
-
 def ver_historico_livro():
+    """
+    Mostra os empréstimos já feitos de um livro.
+
+    Pede o ISBN. Para cada empréstimo mostra o sócio, as datas de
+    empréstimo e de devolução e o estado, do mais recente para o mais
+    antigo.
+    """
     isbn = pedir_texto("ISBN do livro: ")
     livro = procurar_livro(isbn)
     if livro is None:
@@ -207,5 +295,4 @@ def ver_historico_livro():
             devolucao = "em curso"
         print(f"{registo['nome']:<20}{registo['data_emprestimo']} - "
               f"{devolucao} ({registo['estado']})")	
-
 
