@@ -79,6 +79,11 @@ const config = {
             label: 'Documentação',
           },
           {
+            to: '/equipa', 
+            label: 'Equipa', 
+            position: 'left'
+          },
+          {
             href: 'https://github.com/a94120-ualg/LibManager',
             label: 'GitHub',
             position: 'right',
