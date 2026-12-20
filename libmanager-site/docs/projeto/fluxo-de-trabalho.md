@@ -39,7 +39,7 @@ git commit -m "Adiciona registo de livros (refs #4)"
 git push -u origin feature/<tema>
 ```
 
-:::info Mensagens de commit
+:::info
 Em português, no presente, e com o *issue* no fim: `Adiciona registo de livros (refs #4)`.
 :::
 
