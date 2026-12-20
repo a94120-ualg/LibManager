@@ -28,5 +28,4 @@ Gestão de uma biblioteca na consola: livros, sócios, empréstimos, renovaçõe
 - [Base de dados](/docs/projeto/base-de-dados)
 - [Fluxo de trabalho](/docs/projeto/fluxo-de-trabalho)
 - [Perguntas frequentes](/docs/projeto/perguntas-frequentes)
-- [Documentação do código](/docs/projeto/codigo)
 - [Equipa](/equipa)
