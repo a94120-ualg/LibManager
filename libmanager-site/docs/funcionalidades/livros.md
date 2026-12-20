@@ -35,3 +35,19 @@ O menu **Pesquisar livros** procura por:
 ISBN            Título                    Autor                 Género      Disponíveis
 978-972-0001    Os Maias                  Eça de Queirós        Romance     3
 ```
+
+
+
+## Como se calcula a disponibilidade
+
+A disponibilidade de um livro corresponde ao número de exemplares totais menos os exemplares que estão atualmente emprestados.
+
+Apenas são considerados os empréstimos com estado `ativo`. Quando um empréstimo é devolvido, deixa de ser contabilizado e o exemplar volta a estar disponível.
+
+**Fórmula:**
+
+Disponíveis = Exemplares totais − Empréstimos ativos
+
+## Limitações
+
+A pesquisa só ignora maiúsculas em letras **sem acento**.
