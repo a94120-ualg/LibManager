@@ -16,6 +16,17 @@ Gestão de uma biblioteca na consola: livros, sócios, empréstimos, renovaçõe
 | Bibliotecário | Gere o catálogo, os sócios, os empréstimos e as multas, e aprova as renovações |
 | Sócio | Pesquisa livros, vê os seus empréstimos, pede renovações e faz reservas |
 
-## Começar
+## Explorar
 
-Lê a [introdução ao projeto](/docs/intro).
+- [O projeto](/docs/intro)
+- [Instalação](/docs/instalacao)
+- [Livros](/docs/funcionalidades/livros)
+- [Sócios](/docs/funcionalidades/socios)
+- [Empréstimos e renovações](/docs/funcionalidades/emprestimos)
+- [Multas e reservas](/docs/funcionalidades/multas-e-reservas)
+- [Arquitetura](/docs/projeto/arquitetura)
+- [Base de dados](/docs/projeto/base-de-dados)
+- [Fluxo de trabalho](/docs/projeto/fluxo-de-trabalho)
+- [Perguntas frequentes](/docs/projeto/perguntas-frequentes)
+- [Documentação do código](/docs/projeto/codigo)
+- [Equipa](/equipa)
