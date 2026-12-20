@@ -31,8 +31,8 @@ No primeiro arranque é criada a base de dados `libmanager.db`. O bibliotecário
 
 ## Documentação
 
-- **Site do projeto:** https://a94120-ualg.github.io/LibManager/
-- **Documentação do código:** https://a94120-ualg.github.io/LibManager/
+- **Site do projeto:** [https://a94120-ualg.github.io/LibManager/](https://a94120-ualg.github.io/LibManager/)
+- **Documentação do código (Sphinx):** [Pasta docs/ do repositório](docs/)
 
 A documentação do código está na pasta `docs/` (*Sphinx*) e o site na pasta `libmanager-site/` (*Docusaurus*). Para os gerar ou executar são precisos o *Sphinx* e o *Node.js* 20 ou superior.
 
@@ -43,6 +43,8 @@ pip install sphinx sphinx-rtd-theme
 cd docs
 make html
 ```
+
+O resultado fica em `docs/_build/html/`. Para consultar a documentação, abre o ficheiro `index.html` no navegador.
 
 ### Executar o site localmente
 
