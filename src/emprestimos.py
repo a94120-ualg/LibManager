@@ -1,4 +1,3 @@
-# Gestão de empréstimos e pedidos de renovação.
 """
 Gestão de empréstimos e de pedidos de renovação do LibManager.
 
