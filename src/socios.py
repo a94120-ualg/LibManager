@@ -1,9 +1,26 @@
+"""
+Gestão de sócios do LibManager.
+
+:Versão: 1.0
+:Autores: Daniel Gonçalo Kryvoruchko Balhote
+"""
+
 from src.bd import ligar
 from src.utils import pedir_texto
 from src.utils import pedir_texto, pedir_texto_ou_manter, pedir_inteiro, mostrar_erro, confirmar
 import sqlite3
 
 def procurar_socio(numero):
+    """
+    Procura um sócio pelo número.
+
+    :param numero: número do sócio
+    :type numero: int
+    :return: a linha do sócio (com acesso pelo nome da coluna), ou None
+        se o sócio não existir
+    :rtype: sqlite3.Row
+    """
+
     ligacao = ligar()
     socio = ligacao.execute(
         "SELECT * FROM socios WHERE numero = ?", (numero,)
@@ -13,6 +30,13 @@ def procurar_socio(numero):
 
 
 def registar_socio():
+    """
+    Pede os dados de um novo sócio e regista-o.
+
+    Pede o nome, o contacto e a palavra-passe. O número de sócio é
+    atribuído automaticamente e mostrado no fim.
+    """
+
     nome = pedir_texto("Nome: ")
     contacto = pedir_texto("Contacto: ")
     palavra_passe = pedir_texto("Palavra-passe: ")
@@ -28,6 +52,16 @@ def registar_socio():
 
 
 def mostrar_socios(socios):
+    """
+    Mostra uma lista de sócios em tabela.
+
+    Se a lista estiver vazia, mostra a mensagem "Nenhum sócio
+    encontrado.".
+
+    :param socios: linhas da tabela socios a mostrar
+    :type socios: list
+    """
+
     if len(socios) == 0:
         print("Nenhum sócio encontrado.")
         return
@@ -37,6 +71,8 @@ def mostrar_socios(socios):
 
 
 def listar_socios():
+    """Mostra todos os sócios, ordenados por nome."""
+
     ligacao = ligar()
     socios = ligacao.execute("SELECT * FROM socios ORDER BY nome").fetchall()
     ligacao.close()
@@ -44,6 +80,13 @@ def listar_socios():
 
 
 def editar_socio():
+    """
+    Edita o nome e o contacto de um sócio.
+
+    Pede o número do sócio. Carregar em Enter mantém o valor atual. Se o
+    sócio não existir, mostra um erro.
+    """
+
     numero = pedir_inteiro("Nº de sócio: ")
     socio = procurar_socio(numero)
     if socio is None:
@@ -60,7 +103,15 @@ def editar_socio():
     ligacao.close()
     print("Sócio atualizado.") 
 
+
 def remover_socio():
+    """
+    Remove um sócio, depois de pedir confirmação.
+
+    Se o sócio tiver empréstimos, reservas ou multas associados, não é
+    removido e é mostrada uma mensagem de erro.
+    """
+
     numero = pedir_inteiro("Nº de sócio: ")
     socio = procurar_socio(numero)
     if socio is None:
@@ -79,6 +130,13 @@ def remover_socio():
 
 
 def pesquisar_socio():
+    """
+    Mostra os sócios cujo nome contém o texto indicado.
+
+    Se o texto for igual ao número de um sócio, esse sócio também é
+    mostrado.
+    """
+
     texto = pedir_texto("Pesquisar (nome ou número): ")
     ligacao = ligar()
     socios = ligacao.execute(
@@ -91,6 +149,8 @@ def pesquisar_socio():
 
 
 def menu_socios():
+    """Mostra o menu de sócios do bibliotecário até escolher voltar."""
+
     opcao = -1
     while opcao != 0:
         print("\n=== Sócios ===")
@@ -116,6 +176,16 @@ def menu_socios():
 
 
 def ver_historico_socio(numero):
+    """
+    Mostra os livros que um sócio já requisitou.
+
+    Para cada empréstimo mostra o título, as datas de empréstimo e de
+    devolução e o estado, do mais recente para o mais antigo.
+
+    :param numero: número do sócio
+    :type numero: int
+    """
+    
     ligacao = ligar()
     consulta = (
         "SELECT l.titulo, e.data_emprestimo, e.data_devolucao, e.estado "

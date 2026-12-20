@@ -1,9 +1,25 @@
+"""
+Acesso à base de dados SQLite do LibManager.
+
+:Versão: 1.0
+:Autores: Gabriel Correia Felizardo
+"""
+
 import sqlite3
 
-CAMINHO_BD = "libmanager.db"
+CAMINHO_BD = "libmanager.db" #: str: ficheiro da base de dados
 
 
 def ligar():
+    """
+    Abre a ligação à base de dados.
+
+    As linhas devolvidas pelas consultas podem ser acedidas pelo nome da
+    coluna e as chaves estrangeiras ficam ativas.
+
+    :return: ligação à base de dados libmanager.db
+    :rtype: sqlite3.Connection
+    """
     ligacao = sqlite3.connect(CAMINHO_BD)
     ligacao.row_factory = sqlite3.Row
     ligacao.execute("PRAGMA foreign_keys = ON")
@@ -11,6 +27,12 @@ def ligar():
 
 
 def criar_tabelas():
+    """
+    Cria as tabelas da base de dados que ainda não existam.
+
+    É chamada no arranque da aplicação. Se as tabelas já existirem, não
+    altera os dados.
+    """
     ligacao = ligar()
     ligacao.executescript("""
         CREATE TABLE IF NOT EXISTS livros (

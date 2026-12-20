@@ -1,14 +1,37 @@
+"""
+Gestão de atrasos e multas do LibManager.
+
+:Versão: 1.0
+:Autores: Gabriel Correia Felizardo
+"""
+
 from src.bd import ligar
 from src.utils import hoje, dias_entre, pedir_inteiro, mostrar_erro
 
-TAXA_DIARIA = 0.10
+TAXA_DIARIA = 0.10 #: float: valor da multa por cada dia de atraso, em euros.
 
 
 def calcular_multa(dias_atraso):
+    """
+    Calcula o valor da multa para um número de dias de atraso.
+
+    :param dias_atraso: dias de atraso na devolução
+    :type dias_atraso: int
+    :return: valor da multa, em euros
+    :rtype: float
+    """
+
     return dias_atraso * TAXA_DIARIA
 
 
 def procurar_atrasos():
+    """
+    Procura os empréstimos ativos cujo prazo de devolução já passou.
+
+    :return: linhas dos empréstimos em atraso
+    :rtype: list
+    """
+
     ligacao = ligar()
     consulta = (
         "SELECT e.id, e.socio, l.titulo, e.data_prevista "
@@ -21,8 +44,13 @@ def procurar_atrasos():
     return atrasos
 
 
-
 def listar_atrasos():
+    """
+    Mostra os empréstimos em atraso.
+
+    Para cada um mostra o sócio, o livro, o prazo e os dias de atraso.
+    """
+
     atrasos = procurar_atrasos()
     if len(atrasos) == 0:
         print("Não há empréstimos em atraso.")
@@ -34,8 +62,8 @@ def listar_atrasos():
               f"{atraso['data_prevista']:<12}{dias}")
 
 
-
 def calcular_multas():
+    """Mostra a multa correspondente a cada empréstimo em atraso."""
     atrasos = procurar_atrasos()
     if len(atrasos) == 0:
         print("Não há empréstimos em atraso.")
@@ -45,8 +73,18 @@ def calcular_multas():
         valor = calcular_multa(dias)
         print(f"Sócio {atraso['socio']}: {dias} dias x {TAXA_DIARIA:.2f} € "
               f"= {valor:.2f} €")
-        
+
+
 def gerar_multa(id_emprestimo):
+    """
+    Cria a multa de um empréstimo devolvido depois do prazo.
+
+    Se a devolução tiver sido dentro do prazo, não cria nenhuma multa.
+
+    :param id_emprestimo: número do empréstimo devolvido
+    :type id_emprestimo: int
+    """
+
     ligacao = ligar()
     emprestimo = ligacao.execute(
         "SELECT * FROM emprestimos WHERE id = ?", (id_emprestimo,)
@@ -64,6 +102,13 @@ def gerar_multa(id_emprestimo):
 
 
 def consultar_multas_socio(numero):
+    """
+    Mostra as multas por pagar de um sócio e o total em dívida.
+
+    :param numero: número do sócio
+    :type numero: int
+    """
+
     ligacao = ligar()
     pendentes = ligacao.execute(
         "SELECT id, valor FROM multas WHERE socio = ? AND paga = 0", (numero,)
@@ -80,6 +125,15 @@ def consultar_multas_socio(numero):
 
 
 def socio_tem_multas(numero):
+    """
+    Indica se um sócio tem multas por pagar.
+
+    :param numero: número do sócio
+    :type numero: int
+    :return: True se o sócio tiver pelo menos uma multa por pagar
+    :rtype: bool
+    """
+
     ligacao = ligar()
     linha = ligacao.execute(
         "SELECT COUNT(*) AS total FROM multas WHERE socio = ? AND paga = 0",
@@ -88,7 +142,15 @@ def socio_tem_multas(numero):
     ligacao.close()
     return linha["total"] > 0
 
+
 def registar_pagamento():
+    """
+    Marca como paga uma multa de um sócio.
+
+    Pede o número do sócio, mostra as multas por pagar e pede o número
+    da multa a pagar.
+    """
+
     numero = pedir_inteiro("Nº de sócio: ")
     if not socio_tem_multas(numero):
         print("O sócio não tem multas por pagar.")
@@ -112,6 +174,7 @@ def registar_pagamento():
 
 def menu_atrasos():
     """Mostra o menu de atrasos e multas do bibliotecário."""
+    
     opcao = -1
     while opcao != 0:
         print("\n=== Atrasos e multas ===")
