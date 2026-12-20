@@ -1,0 +1,61 @@
+---
+sidebar_position: 2
+sidebar_label: Instalação
+description: Como instalar e executar o LibManager
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Instalação e execução
+
+## Requisitos
+
+- *Python* 3.10 ou superior
+- *Git*
+
+## Descarregar e executar
+
+<Tabs groupId="sistema">
+  <TabItem value="windows" label="Windows" default>
+
+```bash
+git clone https://github.com/a94120-ualg/LibManager.git
+cd LibManager
+python main.py
+```
+
+  </TabItem>
+  <TabItem value="linux" label="Linux e macOS">
+
+```bash
+git clone https://github.com/a94120-ualg/LibManager.git
+cd LibManager
+python3 main.py
+```
+
+  </TabItem>
+</Tabs>
+
+:::tip
+No primeiro arranque são criados o ficheiro `libmanager.db`, as tabelas e o bibliotecário por defeito.
+:::
+
+## Primeiro acesso
+
+| Perfil | Número | Palavra-passe |
+|---|---|---|
+| Bibliotecário | `1` | `admin` |
+| Sócio | o atribuído no registo | a escolhida no registo |
+
+## Recomeçar do zero
+
+Apaga o ficheiro `libmanager.db`. Está no `.gitignore`, por isso cada pessoa tem a sua base de dados local.
+
+## Gerar a documentação do código
+
+```bash title="Documentação do código com o Sphinx"
+pip install sphinx sphinx-rtd-theme
+cd docs
+make html
+```
